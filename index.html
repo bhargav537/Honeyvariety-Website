@@ -35,7 +35,14 @@ button,input,select{font:inherit;color:inherit}
 .srch-ico{justify-self:start;display:flex;align-items:center;gap:8px;font-weight:600;color:inherit;text-decoration:none;min-height:44px;padding:0 6px}
 .brand{display:block;justify-self:center}
 .brand img{width:76px;height:76px;display:block;border-radius:50%;box-shadow:0 4px 0 #d63f84}
-.chat{justify-self:end;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--wa);color:#fff;font-weight:600;text-decoration:none;white-space:nowrap}
+.tact{justify-self:end;display:flex;align-items:center;gap:10px}
+.grp{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--wa);color:light-dark(#178a49,#7ee2a8);background:light-dark(#eafaf1,#0f2a1c);font-weight:600;text-decoration:none;white-space:nowrap}
+.grp:hover{background:var(--wa);color:#fff}
+.grp .gs{display:none}
+@media(max-width:900px){.grp .gl{display:none}.grp .gs{display:inline}.grp{padding:0 12px;font-size:14px}}
+@media(max-width:600px){.tbar{grid-template-columns:auto 1fr auto;gap:8px}.brand{justify-self:start}.srch-ico{padding:0 2px}}
+@media(max-width:360px){.grp svg{display:none}}
+.chat{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--wa);color:#fff;font-weight:600;text-decoration:none;white-space:nowrap}
 @media(max-width:560px){.chat span,.srch-ico span{display:none}.chat{padding:0 13px}.brand img{width:62px;height:62px}}
 .menu{display:flex;justify-content:center;gap:4px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
 .menu a{flex:none;color:inherit;text-decoration:none;font-weight:600;font-size:15px;padding:8px 14px;border-radius:999px}
@@ -99,7 +106,10 @@ button,input,select{font:inherit;color:inherit}
     <div class="tbar">
       <a class="srch-ico" href="#shop" id="gosearch"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Search</span></a>
       <a class="brand" href="#top" aria-label="Honey Variety home"><img src="img/logo.webp" alt="Honey Variety" width="76" height="76"></a>
-      <a class="chat" href="https://wa.me/917984601665?text=Hello%20Honey%20Variety%2C%20I%20have%20a%20question" target="_blank" rel="noopener" aria-label="Chat on WhatsApp, 79846 01665"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg><span>79846 01665</span></a>
+      <div class="tact">
+        <a class="grp" href="https://chat.whatsapp.com/IopkGbE7nfUIH1B8neji2j" target="_blank" rel="noopener" aria-label="Join WhatsApp Group"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.4 3-5 6-5s5.4 1.6 6 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14c2.6.2 4 1.6 4.5 4"/></svg><span class="gl">Join WhatsApp Group</span><span class="gs">Join Group</span></a>
+        <a class="chat" href="https://wa.me/917984601665?text=Hello%20Honey%20Variety%2C%20I%20have%20a%20question" target="_blank" rel="noopener" aria-label="Chat on WhatsApp, 79846 01665"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg><span>79846 01665</span></a>
+      </div>
     </div>
     <nav class="menu" aria-label="Main"><a href="#newh">New Arrivals</a><a href="#shop" data-go="Kids & Toys">Kids &amp; Toys</a><a href="#shop" data-go="Custom Gifts">Custom Gifts</a><a href="#shop" data-go="Return Gifts">Return Gifts</a><a href="#shop" data-go="Bottles & Tiffins">Bottles &amp; Tumblers</a><a href="#shop" data-go="Home & Kitchen">Home &amp; Kitchen</a><a href="#shop" data-go="All">Shop All</a></nav>
   </div>
