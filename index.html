@@ -164,6 +164,11 @@ button,input,select{font:inherit;color:inherit}
 .chip[aria-pressed=true] small{color:var(--sun)}
 .sel{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px}
 .sel select{min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);padding:0 12px;font-size:16px}
+.share{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;background:var(--card);border:2px dashed var(--line);border-radius:16px;padding:10px 14px;margin:0 0 16px;font-size:15px;font-weight:600}
+.share[hidden]{display:none}
+.sh-url{color:light-dark(#d6337e,#ff8cc0);word-break:break-all}
+.sbtn{min-height:40px;padding:0 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font-weight:600;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none;color:inherit;font-size:14px}
+.sbtn.wa{background:var(--wa);border-color:var(--wa);color:#fff}
 .meta{color:var(--mute);font-size:15px;font-weight:600;margin:6px 0 14px}
 </style>
 <section class="wrap blk" aria-labelledby="prh">
@@ -200,6 +205,7 @@ button,input,select{font:inherit;color:inherit}
     </label>
   </div>
   <p class="meta" id="meta" aria-live="polite"></p>
+  <div class="share" id="share" hidden><span>Share this category:</span><a class="sh-url" id="shurl" href="#"></a><button type="button" class="sbtn" id="scopy">Copy link</button><a class="sbtn wa" id="swa" href="#" target="_blank" rel="noopener">WhatsApp</a></div>
 
 <style>
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px;padding-bottom:20px}
@@ -296,12 +302,20 @@ ${x.p?'Price: '+inr(x.p)+(x.x?' ('+x.x+')':''):'Price: please share'}
 Category: ${x.c}
 
 Is it available?`);
+const slug=c=>c.toLowerCase().replace(/&/g,' ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const CATBY=Object.fromEntries([...new Set(P.map(x=>x.c))].map(c=>[slug(c),c]));
+let ready=false;
+function syncUrl(){const h=st.cat!=='All'?'#'+slug(st.cat):'';if(ready&&lb.hidden&&location.hash!==h)history.replaceState(null,'',location.pathname+location.search+h);
+const sh=$('#share');sh.hidden=st.cat==='All';if(st.cat!=='All'){const u=`${SITE}/${slug(st.cat)}`;$('#shurl').textContent=u.replace('https://','');$('#shurl').href=u;
+$('#swa').href='https://wa.me/?text='+encodeURIComponent(`${st.cat} at Honey Variety:\n${u}`);$('#scopy').textContent='Copy link';}}
+$('#scopy').addEventListener('click',async()=>{const u=`${SITE}/${slug(st.cat)}`;try{await navigator.clipboard.writeText(u);$('#scopy').textContent='Copied!'}catch(e){$('#scopy').textContent='Select the link to copy'}});
 const PAGE=48;
 const NEW=['pgas-stove','pjet-lighter','p284','p285','p283','p287','p235','p237','p236','p225','p226','p224'];
 const st={q:'',cat:'All',price:'all',sort:'new',shown:PAGE};
 const cats=['All',...[...new Set(P.map(x=>x.c))].sort((a,b)=>P.filter(x=>x.c===b).length-P.filter(x=>x.c===a).length)];
 function chips(){
   $('#chips').innerHTML=cats.map(c=>`<button class="chip" type="button" data-c="${esc(c)}" aria-pressed="${c===st.cat}">${esc(c)}<small>${c==='All'?P.length:P.filter(x=>x.c===c).length}</small></button>`).join('');
+  const on=$('#chips [aria-pressed="true"]');if(on){const c=$('#chips');c.scrollLeft=Math.max(0,on.offsetLeft-c.offsetLeft-16)}
 }
 function list(){
   const q=st.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
@@ -332,6 +346,7 @@ function render(){
   const left=r.length-st.shown;
   $('#more').hidden=left<=0;
   $('#more').textContent=`Show ${Math.min(left,PAGE)} more products`;
+  syncUrl();
 }
 const reset=()=>{st.shown=PAGE};
 $('#q').addEventListener('input',e=>{st.q=e.target.value;$('#clear').hidden=!st.q;reset();render()});
@@ -362,7 +377,7 @@ const ICO={
 'Fashion':['#efe0d0','<path d="M3 16c0-6 4-10 9-10s9 4 9 10z"/><path d="M3 16h18l1 2H2zM12 6V4"/>']};
 const CATIMG={'Custom Gifts':'p248','Kids & Toys':'p124','Home & Kitchen':'p46','Gadgets & Electronics':'p92','Beauty & Care':'p186','Car & Bike':'p89','Bottles & Tiffins':'p158','Festive & Decor':'p237','Travel & Rain':'p51','Hardware & Repair':'p215','Return Gifts':'p27','Fashion':'p176'};
 $('#cats').innerHTML=cats.filter(c=>c!=='All').map(c=>`<a class="cat-t" href="#shop" data-go="${esc(c)}"><span style="--c:${(ICO[c]||["#ffe6f2"])[0]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${(ICO[c]||["",""])[1]}</svg></span><span>${esc(c)}</span></a>`).join('');
-document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(!a)return;st.cat=a.dataset.go;st.price='all';$('#price').value='all';reset();chips();render()});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(!a)return;e.preventDefault();$('#shop').scrollIntoView({behavior:'smooth'});st.cat=a.dataset.go;st.price='all';$('#price').value='all';reset();chips();render()});
 {}
 const PR=[['0-99','Under','₹99'],['100-249','₹100 to','₹249'],['250-400','₹250 to','₹400'],['401-99999','Above','₹400']];
 $('#prices').innerHTML=PR.map(([r,l,a])=>{const[lo,hi]=r.split('-').map(Number);const L=P.filter(x=>x.p&&x.p>=lo&&x.p<=hi);return `<button class="pr" type="button" data-pr="${r}"><span class="lab">${l}</span><span class="amt">${a}</span><span class="cnt">${L.length} products</span><span class="thumbs">${L.slice(0,4).map(x=>`<img src="img/${esc(x.i)}.webp" alt="" loading="lazy">`).join('')}</span><span class="go" aria-hidden="true">→</span></button>`}).join('');
@@ -374,15 +389,15 @@ $('#lbpr').innerHTML=x.p?`<b>${inr(x.p)}</b>`:'';$('#lbpr').hidden=!x.p;const o=
 const multi=lbList.length>1;$('#lbp').hidden=!multi;$('#lbn').hidden=!multi;
 if(location.hash!=='#'+x.i)history.replaceState(null,'','#'+x.i)}
 function lbOpen(id,list){const L=(list&&list.length?list:P);const i=L.findIndex(x=>x.i===id);if(i<0)return;lbList=L;lastFocus=document.activeElement;lb.hidden=false;lb.classList.add('on');document.body.classList.add('lock');lbShow(i);$('#lbx').focus()}
-function lbClose(){if(lb.hidden)return;lb.classList.remove('on');lb.hidden=true;document.body.classList.remove('lock');history.replaceState(null,'',location.pathname+location.search);lastFocus&&lastFocus.focus&&lastFocus.focus()}
+function lbClose(){if(lb.hidden)return;lb.classList.remove('on');lb.hidden=true;document.body.classList.remove('lock');history.replaceState(null,'',location.pathname+location.search+(st.cat!=='All'?'#'+slug(st.cat):''));lastFocus&&lastFocus.focus&&lastFocus.focus()}
 document.addEventListener('click',e=>{const v=e.target.closest('[data-view]');if(!v)return;const inNew=!!v.closest('#newrow');lbOpen(v.dataset.view,inNew?NEW.map(id=>P.find(x=>x.i===id)).filter(Boolean):list())});
 document.addEventListener('keydown',e=>{const v=e.target.closest&&e.target.closest('[data-view]');if(v&&(e.key==='Enter'||e.key===' ')){e.preventDefault();v.click()}
 if(!lb.hidden){if(e.key==='Escape')lbClose();if(e.key==='ArrowRight')lbShow(lbIdx+1);if(e.key==='ArrowLeft')lbShow(lbIdx-1)}});
 $('#lbx').addEventListener('click',lbClose);lb.addEventListener('click',e=>{if(e.target===lb)lbClose()});
 $('#lbp').addEventListener('click',()=>lbShow(lbIdx-1));$('#lbn').addEventListener('click',()=>lbShow(lbIdx+1));
 let tx0=null;$('#lbi').addEventListener('touchstart',e=>{tx0=e.touches[0].clientX},{passive:true});$('#lbi').addEventListener('touchend',e=>{if(tx0==null)return;const d=e.changedTouches[0].clientX-tx0;if(Math.abs(d)>50)lbShow(lbIdx+(d<0?1:-1));tx0=null});
-const fromHash=()=>{const h=location.hash.slice(1);if(h&&P.some(x=>x.i===h))lbOpen(h,P);else if(!h)lbClose()};
-window.addEventListener('hashchange',fromHash);
+const fromHash=(first)=>{const h=decodeURIComponent(location.hash.slice(1));if(h&&P.some(x=>x.i===h)){lbOpen(h,P);return}if(!lb.hidden)lbClose();if(h&&CATBY[h]){st.cat=CATBY[h];st.price='all';$('#price').value='all';reset();chips();render();if(first===true)setTimeout(()=>$('#shop').scrollIntoView(),60)}};
+window.addEventListener('hashchange',()=>fromHash(false));
 document.querySelectorAll('[data-pr]').forEach(b=>b.addEventListener('click',()=>{st.price=b.dataset.pr;$('#price').value=b.dataset.pr;st.cat='All';reset();chips();render();$('#shop').scrollIntoView({behavior:'smooth'})}));
 $('#gosearch').addEventListener('click',()=>setTimeout(()=>$('#q').focus({preventScroll:true}),400));
 const sl=$('#slides'),n=sl.children.length;let cur=0,timer;
@@ -396,7 +411,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const restart=()=>{clearInterval(timer);if(!reduce)timer=setInterval(()=>go(cur+1),5000)};
 sl.addEventListener('pointerenter',()=>clearInterval(timer));sl.addEventListener('pointerleave',restart);
 mark();restart();
-chips();render();fromHash();
+chips();render();fromHash(true);ready=true;
 }
 </script>
 </body>
