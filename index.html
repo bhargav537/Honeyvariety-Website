@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Honey Variety</title>
+<meta name="claude:search" content="Product catalogue for Honey Variety, a gift, toys and variety shop in Atladara, Vadodara. Shoppers search and filter every product on one page by category and price, and order any item on WhatsApp. Playful bubblegum-pink, kid-friendly design with polka dots and photo product cards, like a toy shop storefront.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: bubbly, kid-friendly toy-shop cheer, still quick to scan.
+   IDEA: a sticker sheet; every product is a rounded photo sticker.
+   PICTURE: the searchable product grid itself, real product photos.
+   COLOUR and TYPE: bubblegum pink field, plum ink, sunshine yellow accents; Fredoka + Nunito.
+   LAYOUT: polka-dot pink header with search, filters, grid, plum footer. */
+:root{color-scheme:light dark;--bg:light-dark(#fff5fa,#24091b);--card:light-dark(#fff,#341328);--ink:light-dark(#4a1238,#ffe6f2);--mute:light-dark(#9a4f7e,#e3a9c9);--pink:#ff5fa2;--deep:light-dark(#7a1f5c,#14050f);--sun:#ffd23f;--line:light-dark(#ffd3e7,#55224a);--wa:#1f9d55}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Fredoka",system-ui,sans-serif;font-weight:500;line-height:1.12;margin:0;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.note{background:var(--deep);color:#fff;font-size:14px;font-weight:600;padding:8px 16px;display:flex;justify-content:center;gap:28px;flex-wrap:wrap}
+.note span{color:var(--sun)}
+@media(max-width:600px){.note>:not(:first-child){display:none}}
+.top{background:var(--card);border-bottom:3px solid var(--line);position:sticky;top:0;z-index:5}
+.tbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding-block:10px}
+.srch-ico{justify-self:start;display:flex;align-items:center;gap:8px;font-weight:600;color:inherit;text-decoration:none;min-height:44px;padding:0 6px}
+.brand{display:block;justify-self:center}
+.brand img{width:76px;height:76px;display:block;border-radius:50%;box-shadow:0 4px 0 #d63f84}
+.chat{justify-self:end;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--wa);color:#fff;font-weight:600;text-decoration:none;white-space:nowrap}
+@media(max-width:560px){.chat span,.srch-ico span{display:none}.chat{padding:0 13px}.brand img{width:62px;height:62px}}
+.menu{display:flex;justify-content:center;gap:4px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+.menu a{flex:none;color:inherit;text-decoration:none;font-weight:600;font-size:15px;padding:8px 14px;border-radius:999px}
+.menu a:hover{background:light-dark(#ffe6f2,#4a1a3c)}
+@media(max-width:700px){.menu{justify-content:flex-start}}
+.slider{position:relative;margin-top:20px}
+.slides{display:grid;grid-auto-flow:column;grid-auto-columns:100%;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:28px;scrollbar-width:none;box-shadow:0 8px 0 var(--line)}
+.slides::-webkit-scrollbar{display:none}
+.slide{scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:20px;padding:clamp(24px,4vw,52px);min-height:clamp(380px,38vw,440px);position:relative;overflow:hidden}
+.s1{background:var(--pink)}.s2{background:#ffd23f}.s3{background:#7fd6ff}
+.slide>div:first-child{position:relative;z-index:1;color:#4a1238}
+.kick{display:inline-block;background:#fff;font-weight:600;font-size:14px;padding:6px 14px;border-radius:999px}
+.slide h1,.slide h2{font-size:clamp(30px,4.6vw,52px);margin:14px 0 10px}
+.slide p{font-size:17px;font-weight:500;margin:0 0 20px;max-width:44ch}
+.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:14px;background:#4a1238;color:#fff;font-weight:600;text-decoration:none}
+.cta:hover{background:#2c0a21}
+.pics{position:relative;height:clamp(250px,30vw,340px)}
+.pics .a,.pics .b{position:absolute;border:6px solid #fff;box-shadow:0 12px 28px rgba(74,18,56,.3);overflow:hidden;background:#fff}
+.pics img{width:100%;height:100%;object-fit:cover;display:block}
+.pics .a{right:18%;top:0;width:52%;height:100%;border-radius:200px 200px 22px 22px}
+.pics .b{left:0;bottom:6%;width:40%;aspect-ratio:1;border-radius:50%}
+.pics.wide .a{right:0;width:70%;height:82%;border-radius:22px}
+.pics.wide .b{width:38%}
+@media(max-width:760px){.slide{grid-template-columns:1fr;min-height:0}.pics{height:240px}}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:16px}
+.dots button{width:12px;height:12px;border-radius:999px;border:0;background:var(--line);cursor:pointer;padding:0;transition:width .2s}
+.dots button[aria-current=true]{width:30px;background:var(--pink)}
+.sarr{position:absolute;top:50%;translate:0 -50%;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#4a1238;font-size:22px;font-weight:600;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.15);z-index:2}
+.sarr.l{left:-10px}.sarr.r{right:-10px}
+@media(max-width:760px){.sarr{display:none}}
+.cats{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(104px,124px);gap:18px;overflow-x:auto;padding:6px 2px 14px;scrollbar-width:thin}
+.cat-t{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;text-decoration:none;color:inherit;font-weight:500;font-size:15px;line-height:1.2;background:none;border:0;cursor:pointer;padding:0}
+.cat-t span:first-child{width:100%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--c);transition:transform .2s,box-shadow .2s;box-shadow:0 5px 0 rgba(74,18,56,.12)}
+.cat-t svg{width:46%;height:46%;color:#5a1a46}
+.cat-t:hover span:first-child{transform:translateY(-4px) rotate(-4deg);box-shadow:0 9px 0 rgba(74,18,56,.12)}
+.prices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:700px){.prices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pr{border:0;border-radius:22px;padding:22px 12px;cursor:pointer;font-family:"Fredoka",sans-serif;color:#4a1238;text-align:center;box-shadow:0 5px 0 rgba(74,18,56,.18)}
+.pr small{display:block;font-size:15px;font-weight:400}
+.pr b{display:block;font-size:clamp(28px,4vw,40px);font-weight:500;line-height:1.1}
+.pr:nth-child(1){background:#ffd6e8}.pr:nth-child(2){background:#fff1b3}.pr:nth-child(3){background:#cdeeff}.pr:nth-child(4){background:#dcf5d0}
+.pr:hover{transform:translateY(-3px)}
+.blk{padding-top:34px}
+.sh{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.sh h2{font-size:clamp(26px,3.6vw,36px)}
+.sh p{margin:2px 0 0;color:var(--mute);font-weight:600}
+</style>
+<div class="note"><span>Welcome to Honey Variety</span><b>Gift · Toys · Variety Shop, Atladara</b><span>Order on WhatsApp 79846 01665</span></div>
+<div class="top" id="top">
+  <div class="wrap">
+    <div class="tbar">
+      <a class="srch-ico" href="#shop" id="gosearch"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Search</span></a>
+      <a class="brand" href="#top" aria-label="Honey Variety home"><img src="img/logo.webp" alt="Honey Variety" width="76" height="76"></a>
+      <a class="chat" href="https://wa.me/917984601665?text=Hello%20Honey%20Variety%2C%20I%20have%20a%20question" target="_blank" rel="noopener" aria-label="Chat on WhatsApp, 79846 01665"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg><span>79846 01665</span></a>
+    </div>
+    <nav class="menu" aria-label="Main"><a href="#newh">New Arrivals</a><a href="#shop" data-go="Kids & Toys">Kids &amp; Toys</a><a href="#shop" data-go="Custom Gifts">Custom Gifts</a><a href="#shop" data-go="Return Gifts">Return Gifts</a><a href="#shop" data-go="Bottles & Tiffins">Bottles &amp; Tumblers</a><a href="#shop" data-go="Home & Kitchen">Home &amp; Kitchen</a><a href="#shop" data-go="All">Shop All</a></nav>
+  </div>
+</div>
+<header class="wrap slider" aria-roledescription="carousel" aria-label="Highlights">
+  <div class="slides" id="slides">
+    <section class="slide s1" aria-label="1 of 3">
+      <div><span class="kick">Welcome to Honey Variety</span><h1>Sweet gifts, happy toys &amp; everyday finds</h1><p>Toys, return gifts and handy things for home, travel and car, at sweet prices.</p><a class="cta" href="#shop" data-go="All">Shop all products</a></div>
+      <div class="pics"><div class="a"><img src="img/shop.webp" alt="Honey Variety shop front"></div><div class="b"><img src="img/p109.webp" alt=""></div></div>
+    </section>
+    <section class="slide s2" aria-label="2 of 3">
+      <div><span class="kick">Made with your photos</span><h2>Personalised gifts made with love</h2><p>Name tumblers, photo mugs, cushions, engraved frames and gift hampers.</p><a class="cta" href="#shop" data-go="Custom Gifts">See custom gifts</a></div>
+      <div class="pics wide"><div class="a"><img src="img/p248.webp" alt="Personalised name tumbler"></div><div class="b"><img src="img/p243.webp" alt=""></div></div>
+    </section>
+    <section class="slide s3" aria-label="3 of 3">
+      <div><span class="kick">For little ones</span><h2>Toys &amp; fun that kids love</h2><p>Game consoles, art kits, night lamps, tents, chairs and more.</p><a class="cta" href="#shop" data-go="Kids & Toys">Shop kids &amp; toys</a></div>
+      <div class="pics wide"><div class="a"><img src="img/p107.webp" alt="Kids play tent house"></div><div class="b"><img src="img/p117.webp" alt=""></div></div>
+    </section>
+  </div>
+  <button class="sarr l" type="button" id="sprev" aria-label="Previous slide">‹</button><button class="sarr r" type="button" id="snext" aria-label="Next slide">›</button>
+  <div class="dots" id="dots"></div>
+</header>
+
+<section class="wrap blk" aria-labelledby="cath">
+  <div class="sh"><div><h2 id="cath">Shop by Category</h2><p>Tap a category to see its products</p></div></div>
+  <div class="cats" id="cats"></div>
+</section>
+
+<style>
+.newsec{padding-top:34px}
+.sh{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.sh h2{font-size:clamp(26px,3.6vw,36px)}
+.sh p{margin:2px 0 0;color:var(--mute);font-weight:600}
+.arr{display:flex;gap:8px}
+.arr button{width:44px;height:44px;border-radius:50%;border:3px solid var(--line);background:var(--card);font-size:20px;font-weight:600;cursor:pointer}
+.arr button:hover{background:var(--pink);border-color:var(--pink);color:#4a1238}
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,290px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;scrollbar-width:thin}
+.row>.card{scroll-snap-align:start}
+@media(max-width:520px){.row{grid-auto-columns:78%}}
+.newtag{position:absolute;top:8px;right:8px;background:var(--pink);color:#fff;font-weight:600;font-size:12px;padding:3px 10px;border-radius:999px;transform:rotate(5deg);box-shadow:0 3px 0 #b8306f}
+.allh{padding-top:34px}
+.search{display:flex;background:var(--card);border-radius:16px;border:3px solid var(--line);max-width:640px;margin-bottom:6px}
+.search svg{width:22px;margin:0 6px 0 16px;flex:none;color:var(--mute)}
+.search input{flex:1;border:0;background:none;font-size:17px;padding:13px 10px;outline:none}
+.search button{border:0;background:none;color:var(--mute);padding:0 16px;cursor:pointer;font-weight:600;min-width:44px}
+.search:focus-within{border-color:var(--pink)}
+</style>
+<section class="wrap newsec" aria-labelledby="newh">
+  <div class="sh">
+    <div><h2 id="newh">New Products</h2><p>Just arrived at Honey Variety</p></div>
+    <div class="arr"><button type="button" id="prev" aria-label="Previous">‹</button><button type="button" id="next" aria-label="Next">›</button></div>
+  </div>
+  <div class="row" id="newrow"></div>
+</section>
+
+<style>
+.bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding-block:20px 4px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin;width:100%}
+.chip{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;font-size:15px;white-space:nowrap}
+.chip small{color:var(--mute);font-weight:600;margin-left:4px}
+.chip[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:var(--sun)}
+.chip[aria-pressed=true] small{color:var(--sun)}
+.sel{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px}
+.sel select{min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);padding:0 12px;font-size:16px}
+.meta{color:var(--mute);font-size:15px;font-weight:600;margin:6px 0 14px}
+</style>
+<section class="wrap blk" aria-labelledby="prh">
+  <div class="sh"><div><h2 id="prh">Shop by Price</h2><p>Great finds for every budget</p></div></div>
+  <div class="prices"><button class="pr" type="button" data-pr="0-99"><small>Under</small><b>₹99</b></button><button class="pr" type="button" data-pr="100-249"><small>₹100 to</small><b>₹249</b></button><button class="pr" type="button" data-pr="250-400"><small>₹250 to</small><b>₹400</b></button><button class="pr" type="button" data-pr="401-99999"><small>Above</small><b>₹400</b></button></div>
+</section>
+
+<main class="wrap" id="shop">
+  <div class="sh allh"><div><h2>All Products</h2><p>Browse by category, price or search</p></div></div>
+  <form class="search" id="sform" role="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    <input id="q" type="search" placeholder="Search tumbler, torch, mug, umbrella…" autocomplete="off" aria-label="Search products">
+    <button type="button" id="clear" hidden aria-label="Clear search">✕</button>
+  </form>
+  <div class="bar">
+    <div class="chips" id="chips" role="group" aria-label="Categories"></div>
+    <label class="sel">Price
+      <select id="price">
+        <option value="all">Any price</option>
+        <option value="0-99">Under ₹100</option>
+        <option value="100-249">₹100 – ₹249</option>
+        <option value="250-400">₹250 – ₹400</option>
+        <option value="401-99999">Above ₹400</option>
+        <option value="ask">Ask on WhatsApp</option>
+      </select>
+    </label>
+    <label class="sel">Sort
+      <select id="sort">
+        <option value="new">Featured</option>
+        <option value="low">Price: low to high</option>
+        <option value="high">Price: high to low</option>
+        <option value="az">Name A–Z</option>
+      </select>
+    </label>
+  </div>
+  <p class="meta" id="meta" aria-live="polite"></p>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px;padding-bottom:20px}
+@media(max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.card{background:var(--card);border:3px solid var(--line);border-radius:24px;display:flex;flex-direction:column;overflow:hidden;transition:transform .2s;box-shadow:0 6px 0 var(--line)}
+.card:hover{transform:translateY(-4px) rotate(-1deg)}
+.pic{position:relative;aspect-ratio:7/5;background:light-dark(#fff0f7,#2d1024)}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.tag{position:absolute;top:8px;left:8px;background:var(--sun);color:#4a1238;font-weight:600;font-size:12px;padding:2px 9px;border-radius:999px;transform:rotate(-5deg)}
+.body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.cat{font-size:13px;color:var(--mute);font-weight:600}
+.card h3{font-size:17px;font-weight:500;flex:1}
+.price{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-top:4px}
+.price b{font:500 24px/1 "Fredoka",sans-serif;white-space:nowrap}
+.price span{font-size:13px;color:var(--mute);font-weight:600}
+.price b.ask{font-size:17px;color:var(--pink)}
+.order{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:12px;background:var(--wa);color:#fff;font-weight:600;text-decoration:none;margin-top:8px;font-size:15px;text-align:center;padding:0 8px}
+.order:hover{background:#178a49}
+@media(max-width:520px){.card h3{font-size:15px}.price b{font-size:21px}.order{font-size:14px}.body{padding:10px}}
+.empty{grid-column:1/-1;text-align:center;padding:48px 16px;border:3px dashed var(--line);border-radius:24px}
+.empty h3{font-size:26px;margin-bottom:6px}
+.empty button,.more{min-height:44px;padding:0 22px;border:0;border-radius:12px;background:var(--pink);color:#4a1238;font-weight:600;cursor:pointer}
+.morewrap{text-align:center;padding:4px 0 48px}
+.fine{font-size:13px;color:var(--mute);text-align:center;margin:0 0 10px}
+</style>
+  <div class="grid" id="grid"></div>
+  <div class="morewrap"><p class="fine">Prices shown are our special offer rates and can change. Message us for the current price.</p><button class="more" id="more" type="button" hidden>Show more products</button></div>
+</main>
+
+<style>
+footer{background:var(--deep);color:#ffe6f2;padding:36px 0 28px}
+.ft{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px}
+footer h3{color:var(--sun);font-size:22px;margin-bottom:6px}
+footer p{margin:0;font-size:15px;color:#f3bfdc}
+footer a{color:var(--sun);font-weight:600}
+footer .cp{margin-top:26px;padding-top:16px;border-top:1px solid #7a2f63;font-size:14px;color:#e3a9c9}
+</style>
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div><h3>Honey Variety</h3><p>Gifts, toys and handy everyday products, plus personalised gifts made with your photos and names.</p></div>
+      <div><h3>How to order</h3><p>Tap “Order on WhatsApp” under any product, or message us on <a href="https://wa.me/917984601665">79846 01665</a>. We confirm stock, price and delivery in the chat.</p></div>
+      <div id="visit"><h3>Visit us</h3><p>106, Aarna Van, Near Petrol Pump Chokdi, Atladara, Vadodara, Gujarat</p></div>
+    </div>
+    <p class="cp">© 2026 Honey Variety. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+{
+const P=[{"i":"p3","n":"Furniture Lifter Set","c":"Home & Kitchen","p":320,"x":"","o":0},{"i":"p4","n":"1200ml Stainless Steel Tumbler","c":"Bottles & Tiffins","p":699,"x":"","o":1},{"i":"p5","n":"Wireless Auto Hair Curler","c":"Beauty & Care","p":549,"x":"","o":2},{"i":"p6","n":"Jeans Fitting Hook","c":"Fashion","p":120,"x":"","o":3},{"i":"p7","n":"RGB Decoration Light Bar with Remote","c":"Festive & Decor","p":420,"x":"","o":4},{"i":"p8","n":"LED String Light","c":"Festive & Decor","p":79,"x":"₹79 / ₹149","o":5},{"i":"p9","n":"LED Leaf Curtain String Lights","c":"Festive & Decor","p":249,"x":"","o":6},{"i":"p10","n":"LED Disco Light Ball","c":"Festive & Decor","p":120,"x":"","o":7},{"i":"p11","n":"18 LED Par Flood Light","c":"Festive & Decor","p":450,"x":"","o":8},{"i":"p12","n":"Mini Spot Light for Decoration","c":"Festive & Decor","p":80,"x":"","o":9},{"i":"p13","n":"Mini COB LED Light 3W","c":"Festive & Decor","p":80,"x":"","o":10},{"i":"p14","n":"Fog Smoke Machine","c":"Festive & Decor","p":480,"x":"","o":11},{"i":"p15","n":"RGB LED Rope Light","c":"Festive & Decor","p":149,"x":"","o":12},{"i":"p16","n":"Ganpati Decoration Ball Light","c":"Festive & Decor","p":299,"x":"","o":13},{"i":"p17","n":"Handheld Garment Steamer","c":"Home & Kitchen","p":399,"x":"","o":14},{"i":"p18","n":"Premium Wet Wipes","c":"Beauty & Care","p":40,"x":"","o":15},{"i":"p19","n":"Fancy Lunch Bag","c":"Bottles & Tiffins","p":240,"x":"","o":16},{"i":"p20","n":"3-in-1 Soap Dispenser & Sponge Holder","c":"Home & Kitchen","p":120,"x":"","o":17},{"i":"p21","n":"Big Tiffin Bag","c":"Bottles & Tiffins","p":240,"x":"","o":18},{"i":"p23","n":"Multipurpose Whiteboard 2 × 1.5 ft","c":"Kids & Toys","p":0,"x":"","o":19},{"i":"p24","n":"Cute Kids Study Table","c":"Kids & Toys","p":0,"x":"","o":20},{"i":"p25","n":"DIY 300ml Cute Bottle","c":"Bottles & Tiffins","p":270,"x":"","o":21},{"i":"p26","n":"Trendy Glass Cup","c":"Return Gifts","p":0,"x":"","o":22},{"i":"p27","n":"Cute Bottle","c":"Return Gifts","p":140,"x":"","o":23},{"i":"p28","n":"Cute Glass Cup with Straw","c":"Return Gifts","p":0,"x":"","o":24},{"i":"p29","n":"Straw Cup 250ml","c":"Return Gifts","p":0,"x":"","o":25},{"i":"p30","n":"Stylish Glass Tumbler","c":"Return Gifts","p":0,"x":"","o":26},{"i":"p31","n":"Learning Flash Cards (16 cards)","c":"Kids & Toys","p":0,"x":"","o":27},{"i":"p32","n":"Zaika Steel Tiffin","c":"Bottles & Tiffins","p":0,"x":"","o":28},{"i":"p33","n":"Every One Steel Tiffin","c":"Bottles & Tiffins","p":0,"x":"","o":29},{"i":"p34","n":"Car Seat Hook","c":"Car & Bike","p":70,"x":"","o":30},{"i":"p35","n":"1 KM Zoomable Torch","c":"Gadgets & Electronics","p":350,"x":"","o":31},{"i":"p36","n":"Kids Cycle Light with Horn","c":"Car & Bike","p":199,"x":"","o":32},{"i":"p37","n":"Pocket Touch Zoomable Torch","c":"Gadgets & Electronics","p":120,"x":"","o":33},{"i":"p38","n":"Rechargeable Sensor Headlamp","c":"Travel & Rain","p":240,"x":"","o":34},{"i":"p39","n":"Smart Rechargeable Toothbrush","c":"Beauty & Care","p":220,"x":"","o":35},{"i":"p40","n":"Shivaji Maharaj Ceramic Murti","c":"Festive & Decor","p":0,"x":"","o":36},{"i":"p41","n":"Shree Ganeshay Namah Ceramic Murti","c":"Festive & Decor","p":0,"x":"","o":37},{"i":"p42","n":"Tap Water Fountain Decor","c":"Festive & Decor","p":999,"x":"","o":38},{"i":"p43","n":"All-in-One Vlogging Kit","c":"Gadgets & Electronics","p":450,"x":"","o":39},{"i":"p44","n":"Folding Black Umbrella","c":"Travel & Rain","p":180,"x":"","o":40},{"i":"p45","n":"Magic Flower Umbrella","c":"Travel & Rain","p":220,"x":"","o":41},{"i":"p46","n":"Wall Mounted Storage Cabinet","c":"Home & Kitchen","p":430,"x":"","o":42},{"i":"p47","n":"Premium Car Keychain","c":"Car & Bike","p":99,"x":"","o":43},{"i":"p48","n":"Safety Stick","c":"Car & Bike","p":299,"x":"","o":44},{"i":"p49","n":"Electric Heating Pad","c":"Beauty & Care","p":140,"x":"","o":45},{"i":"p50","n":"Kids Unicorn Umbrella with Whistle","c":"Travel & Rain","p":220,"x":"","o":46},{"i":"p51","n":"Capsule Umbrella with Cover","c":"Travel & Rain","p":270,"x":"","o":47},{"i":"p52","n":"Pocket Size Raincoat","c":"Travel & Rain","p":40,"x":"","o":48},{"i":"p53","n":"EVA Raincoat","c":"Travel & Rain","p":80,"x":"","o":49},{"i":"p55","n":"Waterproof Bag Cover","c":"Travel & Rain","p":60,"x":"","o":50},{"i":"p56","n":"5 Metre Steel Clothes Rope","c":"Home & Kitchen","p":130,"x":"","o":51},{"i":"p57","n":"Spray Window Wiper","c":"Home & Kitchen","p":80,"x":"","o":52},{"i":"p58","n":"Door Bottom Seal Strip","c":"Home & Kitchen","p":25,"x":"","o":53},{"i":"p59","n":"Transparent Waterproof Glue 300g","c":"Hardware & Repair","p":90,"x":"","o":54},{"i":"p60","n":"Crack Seal Waterproof Glue 1 Ltr","c":"Hardware & Repair","p":299,"x":"","o":55},{"i":"p61","n":"Waterproof Leakage Glue 1 Kg","c":"Hardware & Repair","p":199,"x":"","o":56},{"i":"p62","n":"Silicone Sealant Tube","c":"Hardware & Repair","p":350,"x":"","o":57},{"i":"p63","n":"Shoe Travel Bag","c":"Travel & Rain","p":20,"x":"","o":58},{"i":"p64","n":"Electric Shoe Dryer","c":"Home & Kitchen","p":450,"x":"","o":59},{"i":"p65","n":"Waterproof Bike Mobile Holder","c":"Car & Bike","p":199,"x":"","o":60},{"i":"p66","n":"Rainproof Mirror Film","c":"Car & Bike","p":99,"x":"","o":61},{"i":"p67","n":"Leakage Repair Tape","c":"Hardware & Repair","p":100,"x":"2 inch ₹100 · 4 inch ₹200","o":62},{"i":"p68","n":"Magmo 3-in-1 Magnetic Data Cable","c":"Gadgets & Electronics","p":140,"x":"","o":63},{"i":"p69","n":"Silicone Door Strip","c":"Home & Kitchen","p":120,"x":"","o":64},{"i":"p70","n":"Anti-Slip Glow Grip Tape (5 m)","c":"Hardware & Repair","p":250,"x":"","o":65},{"i":"p71","n":"Nano Magic Grip Tape","c":"Hardware & Repair","p":79,"x":"","o":66},{"i":"p72","n":"Stain Remover","c":"Home & Kitchen","p":50,"x":"","o":67},{"i":"p73","n":"Tile Gap Filler","c":"Hardware & Repair","p":110,"x":"","o":68},{"i":"p74","n":"360° Mobile Stand","c":"Gadgets & Electronics","p":99,"x":"","o":69},{"i":"p75","n":"Video Making Kit with Light & Mic","c":"Gadgets & Electronics","p":469,"x":"","o":70},{"i":"p76","n":"Alfa 50W Jumbo LED Bulb","c":"Gadgets & Electronics","p":699,"x":"","o":71},{"i":"p77","n":"Rat Buster Spray","c":"Home & Kitchen","p":60,"x":"","o":72},{"i":"p78","n":"High Pressure Washing Gun (Double Battery)","c":"Car & Bike","p":1080,"x":"","o":73},{"i":"p79","n":"MZ Dual Pressure Spray Gun","c":"Car & Bike","p":2199,"x":"","o":74},{"i":"p80","n":"Car Glass Oil Film Cleaner","c":"Car & Bike","p":80,"x":"","o":75},{"i":"p81","n":"Multipurpose Foam Cleaner Spray","c":"Car & Bike","p":150,"x":"","o":76},{"i":"p82","n":"Super Clean Gel","c":"Car & Bike","p":60,"x":"","o":77},{"i":"p83","n":"3-in-1 Vacuum Cleaner","c":"Gadgets & Electronics","p":230,"x":"","o":78},{"i":"p84","n":"Foot Pump with Pressure Gauge","c":"Car & Bike","p":250,"x":"","o":79},{"i":"p85","n":"120W 3-in-1 Fast Charging Cable","c":"Gadgets & Electronics","p":70,"x":"","o":80},{"i":"p86","n":"4-in-1 Fast Charging Cable","c":"Gadgets & Electronics","p":70,"x":"","o":81},{"i":"p87","n":"Smart Cleaning Kit for Gadgets","c":"Gadgets & Electronics","p":120,"x":"","o":82},{"i":"p88","n":"Precision Screwdriver Kit","c":"Hardware & Repair","p":99,"x":"","o":83},{"i":"p89","n":"Portable Tyre Inflator","c":"Car & Bike","p":700,"x":"","o":84},{"i":"p90","n":"Camera Shape Solar Light","c":"Gadgets & Electronics","p":299,"x":"","o":85},{"i":"p91","n":"Car Duster","c":"Car & Bike","p":199,"x":"","o":86},{"i":"p92","n":"10,000 mAh Powerbank","c":"Gadgets & Electronics","p":550,"x":"","o":87},{"i":"p93","n":"20,000 mAh Powerbank","c":"Gadgets & Electronics","p":899,"x":"","o":88},{"i":"p94","n":"Car Sunshade Umbrella","c":"Car & Bike","p":240,"x":"","o":89},{"i":"p95","n":"Fuel Transfer Hand Pump","c":"Car & Bike","p":120,"x":"","o":90},{"i":"p96","n":"2-in-1 Cordless Vacuum & Blower","c":"Gadgets & Electronics","p":780,"x":"","o":91},{"i":"p97","n":"2-in-1 Vacuum & Blower 6000Pa","c":"Gadgets & Electronics","p":250,"x":"","o":92},{"i":"p98","n":"Car Jumper Cable","c":"Car & Bike","p":350,"x":"","o":93},{"i":"p101","n":"Lime Fresh Car Freshener","c":"Car & Bike","p":140,"x":"","o":94},{"i":"p102","n":"USB LED Keychain Light","c":"Gadgets & Electronics","p":99,"x":"","o":95},{"i":"p103","n":"Emergency Light & Electric Lighter","c":"Gadgets & Electronics","p":120,"x":"","o":96},{"i":"p104","n":"Solar LED Work Light with Mobile Charging","c":"Gadgets & Electronics","p":499,"x":"","o":97},{"i":"p105","n":"Rechargeable Inverter Bulb","c":"Gadgets & Electronics","p":280,"x":"1 pc","o":98},{"i":"p106","n":"Motion Sensor Induction Lamp","c":"Gadgets & Electronics","p":120,"x":"","o":99},{"i":"p107","n":"Kids Play Tent House","c":"Kids & Toys","p":550,"x":"","o":100},{"i":"p108","n":"Gaming Finger Sleeves","c":"Gadgets & Electronics","p":10,"x":"","o":101},{"i":"p109","n":"Kids Sparkling Slime","c":"Kids & Toys","p":8,"x":"1 pc","o":102},{"i":"p110","n":"Super Clay for Kids","c":"Kids & Toys","p":39,"x":"","o":103},{"i":"p111","n":"Handheld Game Console (500 Games)","c":"Kids & Toys","p":899,"x":"","o":104},{"i":"p112","n":"Panda Night Lamp","c":"Kids & Toys","p":349,"x":"","o":105},{"i":"p113","n":"Kids Cool Cup Bottle","c":"Kids & Toys","p":349,"x":"","o":106},{"i":"p114","n":"86 Pcs Kids Art Set","c":"Kids & Toys","p":319,"x":"","o":107},{"i":"p115","n":"Premium Bubble Book Cover","c":"Kids & Toys","p":170,"x":"30 pieces","o":108},{"i":"p116","n":"Sticker Book Cover (Big Size)","c":"Kids & Toys","p":120,"x":"10 pieces","o":109},{"i":"p117","n":"Kids Plastic Chair","c":"Kids & Toys","p":250,"x":"","o":110},{"i":"p118","n":"Kids Lap Desk","c":"Kids & Toys","p":320,"x":"","o":111},{"i":"p119","n":"Kids Designer Chair","c":"Kids & Toys","p":380,"x":"","o":112},{"i":"p120","n":"Colour Suitcase Art Kit","c":"Kids & Toys","p":850,"x":"","o":113},{"i":"p121","n":"Pokémon Trading Card Set","c":"Kids & Toys","p":149,"x":"","o":114},{"i":"p123","n":"Follow Me Smart Car","c":"Kids & Toys","p":1299,"x":"","o":115},{"i":"p124","n":"Retro Game Box with Remote (500+ Games)","c":"Kids & Toys","p":599,"x":"","o":116},{"i":"p125","n":"15 inch LCD Writing Tablet","c":"Kids & Toys","p":350,"x":"","o":117},{"i":"p126","n":"Star Projection Night Light","c":"Kids & Toys","p":250,"x":"Extra brightness","o":118},{"i":"p127","n":"Mermaid Projection Night Light","c":"Kids & Toys","p":549,"x":"","o":119},{"i":"p128","n":"Tennis Ball Pack","c":"Kids & Toys","p":90,"x":"3 pieces","o":120},{"i":"p129","n":"Fighter Jet Drone","c":"Kids & Toys","p":999,"x":"","o":121},{"i":"p130","n":"3D Pen for Kids","c":"Kids & Toys","p":550,"x":"","o":122},{"i":"p131","n":"Kids Art Set 145 Pieces","c":"Kids & Toys","p":899,"x":"","o":123},{"i":"p132","n":"Kids Instant Print Camera","c":"Kids & Toys","p":1299,"x":"","o":124},{"i":"p133","n":"8-Bit Retro TV Game Console","c":"Kids & Toys","p":1299,"x":"","o":125},{"i":"p134","n":"Inner Glass Bottle","c":"Bottles & Tiffins","p":50,"x":"","o":126},{"i":"p135","n":"Waterproof Solar Light","c":"Gadgets & Electronics","p":330,"x":"","o":127},{"i":"p136","n":"Super Bright Dual Light Flashlight","c":"Gadgets & Electronics","p":349,"x":"","o":128},{"i":"p137","n":"6-in-1 Ear Cleaning Kit","c":"Beauty & Care","p":50,"x":"","o":129},{"i":"p138","n":"Over-Door Hook Rack","c":"Home & Kitchen","p":99,"x":"","o":130},{"i":"p139","n":"Bathroom Wall Shelf","c":"Home & Kitchen","p":49,"x":"","o":131},{"i":"p140","n":"Iron Rest Pad","c":"Home & Kitchen","p":99,"x":"","o":132},{"i":"p141","n":"Pill Organizer Box","c":"Beauty & Care","p":96,"x":"","o":133},{"i":"p142","n":"Drain Hair Catcher","c":"Home & Kitchen","p":10,"x":"","o":134},{"i":"p144","n":"Collapsible Steel Travel Cup","c":"Travel & Rain","p":130,"x":"Big size","o":135},{"i":"p145","n":"Pet Magic Ball","c":"Home & Kitchen","p":140,"x":"","o":136},{"i":"p146","n":"Smart Posture Corrector","c":"Beauty & Care","p":350,"x":"","o":137},{"i":"p147","n":"Mini Electric Shaver","c":"Beauty & Care","p":150,"x":"","o":138},{"i":"p148","n":"Nose Hair Trimmer","c":"Beauty & Care","p":299,"x":"","o":139},{"i":"p149","n":"High Pressure Water Nozzle","c":"Hardware & Repair","p":199,"x":"","o":140},{"i":"p150","n":"Brass Pressure Water Nozzle","c":"Hardware & Repair","p":130,"x":"","o":141},{"i":"p151","n":"Migraine Relief Cap","c":"Beauty & Care","p":299,"x":"","o":142},{"i":"p152","n":"All-in-One Charging Cable Kit","c":"Gadgets & Electronics","p":99,"x":"","o":143},{"i":"p153","n":"Wall 6 Hook Strip","c":"Home & Kitchen","p":40,"x":"","o":144},{"i":"p154","n":"Smart Adhesive Hook (20 pcs pack)","c":"Home & Kitchen","p":5,"x":"₹5 per piece","o":145},{"i":"p155","n":"Transparent Smart Hook","c":"Home & Kitchen","p":5,"x":"₹5 per piece","o":146},{"i":"p156","n":"Laptop & Earbuds Cleaning Pen","c":"Gadgets & Electronics","p":130,"x":"","o":147},{"i":"p157","n":"Soap Saver Dispenser Box","c":"Home & Kitchen","p":99,"x":"","o":148},{"i":"p158","n":"Stanley Flip Straw Tumbler","c":"Bottles & Tiffins","p":649,"x":"","o":149},{"i":"p159","n":"Stylish Insulated Bottle","c":"Bottles & Tiffins","p":0,"x":"","o":150},{"i":"p160","n":"Hot & Cold Steel Bottle","c":"Bottles & Tiffins","p":249,"x":"","o":151},{"i":"p161","n":"Trending Tumbler","c":"Bottles & Tiffins","p":380,"x":"","o":152},{"i":"p162","n":"Premium Coffee Mug","c":"Bottles & Tiffins","p":299,"x":"","o":153},{"i":"p163","n":"Insulated Travel Tumbler with Handle & Straw","c":"Bottles & Tiffins","p":380,"x":"","o":154},{"i":"p164","n":"Premium Noodle & Soup Bowl","c":"Home & Kitchen","p":170,"x":"","o":155},{"i":"p165","n":"Kitchen Multipurpose Cleaner Spray","c":"Home & Kitchen","p":99,"x":"","o":156},{"i":"p166","n":"Drain Clog Remover","c":"Home & Kitchen","p":70,"x":"","o":157},{"i":"p167","n":"18650 Rechargeable Cell","c":"Gadgets & Electronics","p":120,"x":"2 pieces","o":158},{"i":"p168","n":"Rechargeable Desk Fan with LED Light","c":"Gadgets & Electronics","p":260,"x":"","o":159},{"i":"p169","n":"Vedic Ceramic Kapoor Dani","c":"Festive & Decor","p":250,"x":"","o":160},{"i":"p170","n":"Rack Charger Power Socket","c":"Gadgets & Electronics","p":360,"x":"","o":161},{"i":"p171","n":"6-in-1 Wall Hook","c":"Home & Kitchen","p":40,"x":"","o":162},{"i":"p172","n":"Crystal Touch Lamp","c":"Festive & Decor","p":280,"x":"","o":163},{"i":"p173","n":"Chaoba 2000W Hair Dryer","c":"Beauty & Care","p":499,"x":"","o":164},{"i":"p174","n":"Universal Super Glue","c":"Hardware & Repair","p":99,"x":"","o":165},{"i":"p175","n":"Security Credit Card Wallet","c":"Fashion","p":60,"x":"","o":166},{"i":"p176","n":"Sports Cap","c":"Fashion","p":89,"x":"Starting price","o":167},{"i":"p177","n":"Double-Headed Car Fan","c":"Car & Bike","p":350,"x":"","o":168},{"i":"p178","n":"Transparent Pro Hair Trimmer","c":"Beauty & Care","p":299,"x":"","o":169},{"i":"p179","n":"Herbal Neck Pain Relief Patch","c":"Beauty & Care","p":50,"x":"10 pieces","o":170},{"i":"p180","n":"Electric Foot Callus Remover","c":"Beauty & Care","p":240,"x":"","o":171},{"i":"p181","n":"Smart Mini AC Fan","c":"Gadgets & Electronics","p":480,"x":"","o":172},{"i":"p182","n":"HTC Hair Trimmer","c":"Beauty & Care","p":499,"x":"","o":173},{"i":"p183","n":"Silicone Cleaning Gloves","c":"Home & Kitchen","p":110,"x":"","o":174},{"i":"p184","n":"Herbal Knee Pain Patch","c":"Beauty & Care","p":49,"x":"10 pieces","o":175},{"i":"p185","n":"Kinoki Detox Foot Pads","c":"Beauty & Care","p":49,"x":"10 pieces","o":176},{"i":"p186","n":"Sonic Electric Toothbrush","c":"Beauty & Care","p":280,"x":"","o":177},{"i":"p187","n":"Multipurpose Body Massage Gun","c":"Beauty & Care","p":479,"x":"","o":178},{"i":"p188","n":"Face Ice Maker Bowl","c":"Beauty & Care","p":120,"x":"","o":179},{"i":"p189","n":"Skin Care Derma Roller","c":"Beauty & Care","p":55,"x":"","o":180},{"i":"p190","n":"4D Electric Face Massager","c":"Beauty & Care","p":270,"x":"","o":181},{"i":"p191","n":"Face Ice Roller","c":"Beauty & Care","p":30,"x":"","o":182},{"i":"p192","n":"Fruit Basket with Lid","c":"Home & Kitchen","p":299,"x":"","o":183},{"i":"p193","n":"Smart Keyboard + Mouse Set","c":"Gadgets & Electronics","p":499,"x":"","o":184},{"i":"p194","n":"Pocket Penguin Mini Printer","c":"Gadgets & Electronics","p":699,"x":"","o":185},{"i":"p195","n":"Premium Jaguar Showpiece","c":"Festive & Decor","p":0,"x":"","o":186},{"i":"p196","n":"Premium Yoga Mat","c":"Beauty & Care","p":270,"x":"","o":187},{"i":"p197","n":"Scalp Oil Applicator Comb","c":"Beauty & Care","p":70,"x":"","o":188},{"i":"p198","n":"4-Digit Tally Counter","c":"Hardware & Repair","p":149,"x":"","o":189},{"i":"p199","n":"Portable Air Sofa","c":"Travel & Rain","p":1200,"x":"","o":190},{"i":"p200","n":"Travel Clothes Rope","c":"Travel & Rain","p":90,"x":"","o":191},{"i":"p201","n":"360 Gyro Spill-Proof Bowl","c":"Kids & Toys","p":80,"x":"","o":192},{"i":"p202","n":"Gel Eye Mask","c":"Beauty & Care","p":30,"x":"","o":193},{"i":"p203","n":"Scalp Massager Shampoo Brush","c":"Beauty & Care","p":50,"x":"","o":194},{"i":"p204","n":"Stainless Steel Matka Stand","c":"Home & Kitchen","p":240,"x":"","o":195},{"i":"p205","n":"Nima Electric Grinder","c":"Home & Kitchen","p":349,"x":"","o":196},{"i":"p206","n":"Washing Machine Pods","c":"Home & Kitchen","p":180,"x":"40 pieces","o":197},{"i":"p208","n":"Car Microfibre Cleaning Towel","c":"Car & Bike","p":49,"x":"","o":198},{"i":"p209","n":"Washing Machine Cleaning Tablet","c":"Home & Kitchen","p":10,"x":"","o":199},{"i":"p210","n":"Silicone Ice Tray","c":"Home & Kitchen","p":49,"x":"","o":200},{"i":"p211","n":"Stone & Tiles Cleaner","c":"Home & Kitchen","p":49,"x":"","o":201},{"i":"p212","n":"USB LED Light","c":"Gadgets & Electronics","p":49,"x":"","o":202},{"i":"p213","n":"Ladies Sun Protection Scarf","c":"Fashion","p":130,"x":"","o":203},{"i":"p214","n":"Brass Hose Nozzle","c":"Hardware & Repair","p":130,"x":"","o":204},{"i":"p215","n":"Electric Screwdriver Kit","c":"Hardware & Repair","p":349,"x":"","o":205},{"i":"p216","n":"Kitchen Grease Cleaner Spray","c":"Home & Kitchen","p":130,"x":"","o":206},{"i":"p217","n":"Burger Shape Lunch Box","c":"Bottles & Tiffins","p":99,"x":"","o":207},{"i":"p218","n":"Inflatable Travel Pillow","c":"Travel & Rain","p":79,"x":"","o":208},{"i":"p219","n":"Vacuum Storage Bags","c":"Home & Kitchen","p":350,"x":"","o":209},{"i":"p220","n":"Hands-Free Travel Head Light","c":"Travel & Rain","p":249,"x":"","o":210},{"i":"p221","n":"Mini Handheld Fan","c":"Gadgets & Electronics","p":130,"x":"","o":211},{"i":"p222","n":"Travel Bottle Set","c":"Travel & Rain","p":169,"x":"","o":212},{"i":"p223","n":"Hair Oil Applicator Bottle","c":"Beauty & Care","p":99,"x":"","o":213},{"i":"p224","n":"Electric Kapoor Dani","c":"Festive & Decor","p":130,"x":"","o":214},{"i":"p225","n":"Magnetic Car Mobile Stand","c":"Car & Bike","p":180,"x":"","o":215},{"i":"p226","n":"Cricket & Tennis Rebound Trainer","c":"Kids & Toys","p":199,"x":"","o":216},{"i":"p227","n":"Navratri Gift Pen Bouquet","c":"Return Gifts","p":30,"x":"","o":217},{"i":"p228","n":"Navratri Gift Cup Hamper","c":"Return Gifts","p":70,"x":"","o":218},{"i":"p229","n":"Navratri Gift Cup Hamper Deluxe","c":"Return Gifts","p":99,"x":"","o":219},{"i":"p235","n":"Mini Heat Sealing Machine","c":"Home & Kitchen","p":100,"x":"","o":220},{"i":"p236","n":"3 Piece Storage Box Set","c":"Home & Kitchen","p":420,"x":"3 pieces","o":221},{"i":"p237","n":"Lakshmi Ganesh LED Crystal Lamp","c":"Festive & Decor","p":135,"x":"","o":222},{"i":"p240","n":"Personalised Heart Photo Mug","c":"Custom Gifts","p":0,"x":"","o":223},{"i":"p241","n":"Personalised Name Tumbler with Photos","c":"Custom Gifts","p":0,"x":"","o":224},{"i":"p242","n":"Pink Tumbler Gift Hamper","c":"Custom Gifts","p":0,"x":"","o":225},{"i":"p243","n":"Chocolate & Flower Bouquet","c":"Custom Gifts","p":0,"x":"","o":226},{"i":"p244","n":"Rakhi Gift Basket","c":"Custom Gifts","p":0,"x":"","o":227},{"i":"p245","n":"Rakhi Gift Bouquet","c":"Custom Gifts","p":0,"x":"","o":228},{"i":"p246","n":"Personalised Photo Fur Cushion","c":"Custom Gifts","p":0,"x":"","o":229},{"i":"p247","n":"Father's Day Matching T-Shirts","c":"Custom Gifts","p":0,"x":"","o":230},{"i":"p248","n":"Personalised Name Tumbler","c":"Custom Gifts","p":0,"x":"","o":231},{"i":"p249","n":"Personalised Flask Gift Set","c":"Custom Gifts","p":0,"x":"","o":232},{"i":"p250","n":"Personalised Name Tumblers","c":"Custom Gifts","p":0,"x":"","o":233},{"i":"p251","n":"Engraved Wooden Photo Plaque","c":"Custom Gifts","p":0,"x":"","o":234},{"i":"p252","n":"Engraved Wooden Portrait Frame","c":"Custom Gifts","p":0,"x":"","o":235},{"i":"p253","n":"Personalised Leather Gift Set","c":"Custom Gifts","p":0,"x":"","o":236},{"i":"p254","n":"Personalised Desk Organiser with Clock","c":"Custom Gifts","p":0,"x":"","o":237},{"i":"p255","n":"Personalised Engraved Pen","c":"Custom Gifts","p":0,"x":"","o":238},{"i":"p256","n":"Personalised Photo Gifts","c":"Custom Gifts","p":0,"x":"","o":239},{"i":"p257","n":"Birthday Photo Mug","c":"Custom Gifts","p":0,"x":"","o":240},{"i":"p258","n":"Photo Collage Mug","c":"Custom Gifts","p":0,"x":"","o":241},{"i":"p259","n":"Best Mom Ever Photo Mug","c":"Custom Gifts","p":0,"x":"","o":242},{"i":"p260","n":"Personalised Name Mug","c":"Custom Gifts","p":0,"x":"","o":243},{"i":"p261","n":"Caricature Mug – Sasurji","c":"Custom Gifts","p":0,"x":"","o":244},{"i":"p262","n":"Caricature Mug – Sasumaa","c":"Custom Gifts","p":0,"x":"","o":245},{"i":"p263","n":"Caricature Mug – Cute Wife","c":"Custom Gifts","p":0,"x":"","o":246},{"i":"p264","n":"Caricature Mug – Cool Husband","c":"Custom Gifts","p":0,"x":"","o":247},{"i":"p266","n":"Couple Photo Mug Set","c":"Custom Gifts","p":0,"x":"","o":248},{"i":"p267","n":"Trip Wale Dost Photo Mug","c":"Custom Gifts","p":0,"x":"","o":249},{"i":"p268","n":"My Safe Place Couple Mugs","c":"Custom Gifts","p":0,"x":"","o":250},{"i":"p269","n":"Connected Forever Couple Mug","c":"Custom Gifts","p":0,"x":"","o":251},{"i":"p270","n":"Our Love Story Song Mug","c":"Custom Gifts","p":0,"x":"","o":252},{"i":"p271","n":"Best Dad Photo Mug","c":"Custom Gifts","p":0,"x":"","o":253},{"i":"p272","n":"The Legend Dad Mug","c":"Custom Gifts","p":0,"x":"","o":254},{"i":"p273","n":"Happy Father's Day Photo Mug","c":"Custom Gifts","p":0,"x":"","o":255},{"i":"p274","n":"Love You Papa Mug","c":"Custom Gifts","p":0,"x":"","o":256},{"i":"p276","n":"Top Dad Photo Mug","c":"Custom Gifts","p":0,"x":"","o":257},{"i":"p277","n":"Best Dad Ever Collage Mug","c":"Custom Gifts","p":0,"x":"","o":258},{"i":"p278","n":"Best Teacher Ever Mug Set","c":"Custom Gifts","p":0,"x":"","o":259},{"i":"p279","n":"Teacher's Day Engraved Pen","c":"Custom Gifts","p":0,"x":"","o":260},{"i":"p281","n":"Best Teacher Photo Magnet","c":"Custom Gifts","p":0,"x":"","o":261},{"i":"p283","n":"1200ml Leakproof Hot & Cold Tumbler","c":"Bottles & Tiffins","p":0,"x":"","o":262},{"i":"p284","n":"1200ml Quencher H2.0 Tumbler","c":"Bottles & Tiffins","p":0,"x":"","o":263},{"i":"p285","n":"900ml Leakproof Flip Tumbler","c":"Bottles & Tiffins","p":0,"x":"","o":264},{"i":"p287","n":"1200ml Leakproof Tumbler (Pastel)","c":"Bottles & Tiffins","p":0,"x":"","o":265},{"i":"pgas-stove","n":"Portable Gas Stove with Bottle","c":"Travel & Rain","p":479,"x":"","o":266},{"i":"pjet-lighter","n":"Blue Flame Torch Lighter","c":"Home & Kitchen","p":160,"x":"","o":267}];
+const PHONE='917984601665';
+const WA='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr=v=>'₹'+v.toLocaleString('en-IN');
+const $=s=>document.querySelector(s);
+const wa=x=>`https://wa.me/${PHONE}?text=`+encodeURIComponent(x.p?`Hello Honey Variety, I would like to order: ${x.n} (${inr(x.p)}). Is it available?`:`Hello Honey Variety, please share the price of: ${x.n}`);
+const PAGE=48;
+const NEW=['pgas-stove','pjet-lighter','p284','p285','p283','p287','p235','p237','p236','p225','p226','p224'];
+const st={q:'',cat:'All',price:'all',sort:'new',shown:PAGE};
+const cats=['All',...[...new Set(P.map(x=>x.c))].sort((a,b)=>P.filter(x=>x.c===b).length-P.filter(x=>x.c===a).length)];
+function chips(){
+  $('#chips').innerHTML=cats.map(c=>`<button class="chip" type="button" data-c="${esc(c)}" aria-pressed="${c===st.cat}">${esc(c)}<small>${c==='All'?P.length:P.filter(x=>x.c===c).length}</small></button>`).join('');
+}
+function list(){
+  const q=st.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  let r=P.filter(x=>{
+    if(st.cat!=='All'&&x.c!==st.cat)return false;
+    if(st.price==='ask'){if(x.p)return false}
+    else if(st.price!=='all'){const[a,b]=st.price.split('-').map(Number);if(!x.p||x.p<a||x.p>b)return false}
+    const h=(x.n+' '+x.c+' '+x.x).toLowerCase();
+    return q.every(w=>h.includes(w));
+  });
+  const f={new:(a,b)=>a.o-b.o,low:(a,b)=>(a.p||1e9)-(b.p||1e9),high:(a,b)=>b.p-a.p,az:(a,b)=>a.n.localeCompare(b.n)}[st.sort];
+  return r.sort(f);
+}
+function card(x,isNew){
+  return `<article class="card"><div class="pic"><img src="img/${esc(x.i)}.webp" alt="${esc(x.n)}" loading="lazy" decoding="async" width="640" height="460">${x.x?`<span class="tag">${esc(x.x)}</span>`:''}${isNew?'<span class="newtag">New</span>':''}</div>
+  <div class="body"><span class="cat">${esc(x.c)}</span><h3>${esc(x.n)}</h3>
+  <div class="price">${x.p?`<b>${inr(x.p)}</b>`:'<b class="ask">Price on WhatsApp</b>'}</div>
+  <a class="order" href="${wa(x)}" target="_blank" rel="noopener">${WA}${x.p?'Order on WhatsApp':'Ask price'}</a></div></article>`;
+}
+function render(){
+  const r=list();
+  const parts=[`${r.length} product${r.length===1?'':'s'}`];
+  if(st.cat!=='All')parts.push('in '+st.cat);
+  if(st.q.trim())parts.push(`matching “${st.q.trim()}”`);
+  $('#meta').textContent=parts.join(' ');
+  $('#grid').innerHTML=r.length?r.slice(0,st.shown).map(x=>card(x)).join('')
+  :`<div class="empty"><h3>Nothing found</h3><p>No product matches. Try another word, like “mug” or “light”, or ask us on WhatsApp.</p><button type="button" id="reset">Show all products</button></div>`;
+  const left=r.length-st.shown;
+  $('#more').hidden=left<=0;
+  $('#more').textContent=`Show ${Math.min(left,PAGE)} more products`;
+}
+const reset=()=>{st.shown=PAGE};
+$('#q').addEventListener('input',e=>{st.q=e.target.value;$('#clear').hidden=!st.q;reset();render()});
+$('#sform').addEventListener('submit',e=>{e.preventDefault();$('#q').blur();$('#grid').scrollIntoView({behavior:'smooth'})});
+$('#clear').addEventListener('click',()=>{st.q='';$('#q').value='';$('#clear').hidden=true;reset();render();$('#q').focus()});
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;st.cat=b.dataset.c;reset();chips();render()});
+$('#price').addEventListener('change',e=>{st.price=e.target.value;reset();render()});
+$('#sort').addEventListener('change',e=>{st.sort=e.target.value;reset();render()});
+$('#more').addEventListener('click',()=>{st.shown+=PAGE;render()});
+$('#grid').addEventListener('click',e=>{if(!e.target.closest('#reset'))return;st.q='';st.cat='All';st.price='all';$('#q').value='';$('#price').value='all';$('#clear').hidden=true;reset();chips();render()});
+$('#newrow').innerHTML=NEW.map(id=>P.find(x=>x.i===id)).filter(Boolean).map(x=>card(x,true)).join('');
+const nr=$('#newrow'),step=()=>(nr.firstElementChild?.offsetWidth||240)+16;
+$('#prev').addEventListener('click',()=>nr.scrollBy({left:-step()*2,behavior:'smooth'}));
+$('#next').addEventListener('click',()=>nr.scrollBy({left:step()*2,behavior:'smooth'}));
+nr.tabIndex=0;nr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();nr.scrollBy({left:step(),behavior:'smooth'})}if(e.key==='ArrowLeft'){e.preventDefault();nr.scrollBy({left:-step(),behavior:'smooth'})}});
+const ICO={
+'Custom Gifts':['#ffd6e8','<rect x="3" y="9" width="18" height="12" rx="2"/><path d="M3 13h18M12 9v12M12 9c-2-4-6-4-6-1.5S10 9 12 9zm0 0c2-4 6-4 6-1.5S14 9 12 9z"/>'],
+'Kids & Toys':['#fff1b3','<circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="6.5" r="2.5"/><circle cx="12" cy="13" r="7"/><circle cx="9.5" cy="12" r=".6" fill="currentColor"/><circle cx="14.5" cy="12" r=".6" fill="currentColor"/><path d="M10.5 16c1 .8 2 .8 3 0"/>'],
+'Home & Kitchen':['#cdeeff','<path d="M4 11h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M2 11h20M9 7c0-1.5 1-1.5 1-3M14 7c0-1.5 1-1.5 1-3"/>'],
+'Gadgets & Electronics':['#e5dcff','<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="2.5" y="14" width="4.5" height="6.5" rx="2"/><rect x="17" y="14" width="4.5" height="6.5" rx="2"/>'],
+'Beauty & Care':['#ffe0d2','<path d="M9 21h6V11H9z"/><path d="M10 11V7l4-3v7"/><path d="M18 3l.7 1.6L20.3 5l-1.6.7L18 7.3l-.7-1.6L15.7 5l1.6-.4z"/>'],
+'Car & Bike':['#dcf5d0','<path d="M3 16v-3l2-5h14l2 5v3z"/><path d="M3 13h18"/><circle cx="7.5" cy="17.5" r="2"/><circle cx="16.5" cy="17.5" r="2"/>'],
+'Bottles & Tiffins':['#d4f3f0','<path d="M10 2h4v3h-4z"/><path d="M9 5h6l1 3v12a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V8z"/><path d="M8 12h8"/>'],
+'Festive & Decor':['#ffecc7','<path d="M3 15c2 4 16 4 18 0z"/><path d="M12 12c-2-2-1-5 0-8 1 3 2 6 0 8z"/>'],
+'Travel & Rain':['#d9e8ff','<path d="M3 12a9 9 0 0 1 18 0z"/><path d="M12 12v7a2 2 0 0 1-4 0M12 3v0"/>'],
+'Hardware & Repair':['#ececf3','<path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3l7.5-7.5"/><path d="M14.5 6.5a4 4 0 0 1 5-3.5l-2.5 2.5.5 2 2 .5 2.5-2.5a4 4 0 0 1-3.5 5"/>'],
+'Return Gifts':['#ffd9ef','<ellipse cx="12" cy="9" rx="6" ry="7"/><path d="M12 16l-1 2h2zM12 18c0 2-2 2-2 4"/>'],
+'Fashion':['#efe0d0','<path d="M3 16c0-6 4-10 9-10s9 4 9 10z"/><path d="M3 16h18l1 2H2zM12 6V4"/>']};
+const CATIMG={'Custom Gifts':'p248','Kids & Toys':'p124','Home & Kitchen':'p46','Gadgets & Electronics':'p92','Beauty & Care':'p186','Car & Bike':'p89','Bottles & Tiffins':'p158','Festive & Decor':'p237','Travel & Rain':'p51','Hardware & Repair':'p215','Return Gifts':'p27','Fashion':'p176'};
+$('#cats').innerHTML=cats.filter(c=>c!=='All').map(c=>`<a class="cat-t" href="#shop" data-go="${esc(c)}"><span style="--c:${(ICO[c]||["#ffe6f2"])[0]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${(ICO[c]||["",""])[1]}</svg></span><span>${esc(c)}</span></a>`).join('');
+document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(!a)return;st.cat=a.dataset.go;st.price='all';$('#price').value='all';reset();chips();render()});
+document.querySelectorAll('[data-pr]').forEach(b=>b.addEventListener('click',()=>{st.price=b.dataset.pr;$('#price').value=b.dataset.pr;st.cat='All';reset();chips();render();$('#shop').scrollIntoView({behavior:'smooth'})}));
+$('#gosearch').addEventListener('click',()=>setTimeout(()=>$('#q').focus({preventScroll:true}),400));
+const sl=$('#slides'),n=sl.children.length;let cur=0,timer;
+$('#dots').innerHTML=[...sl.children].map((_,i)=>`<button type="button" aria-label="Slide ${i+1}"></button>`).join('');
+const go=i=>{cur=(i+n)%n;sl.scrollTo({left:sl.clientWidth*cur,behavior:'smooth'})};
+const mark=()=>{[...$('#dots').children].forEach((d,i)=>d.setAttribute('aria-current',i===cur))};
+sl.addEventListener('scroll',()=>{const i=Math.round(sl.scrollLeft/sl.clientWidth);if(i!==cur){cur=i}mark()},{passive:true});
+$('#dots').addEventListener('click',e=>{const b=e.target.closest('button');if(b){go([...$('#dots').children].indexOf(b));restart()}});
+$('#sprev').addEventListener('click',()=>{go(cur-1);restart()});$('#snext').addEventListener('click',()=>{go(cur+1);restart()});
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const restart=()=>{clearInterval(timer);if(!reduce)timer=setInterval(()=>go(cur+1),5000)};
+sl.addEventListener('pointerenter',()=>clearInterval(timer));sl.addEventListener('pointerleave',restart);
+mark();restart();
+chips();render();
+}
+</script>
+</body>
+</html>
