@@ -17,7 +17,7 @@ body{margin:0;background:#fff5fa;color:#4a1238;font:18px/1.5 HV,"Noto Sans Devan
 main{max-width:520px;margin:0 auto;padding:18px 16px}
 h1{font-size:26px;line-height:1.25;margin:0 0 2px}
 .date{margin:0 0 14px;color:#8a3f6e}
-#img{display:block;width:100%;aspect-ratio:1080/1500;border-radius:16px;background:#ffe0ef;border:1px solid #ffd3e7}
+#img{display:block;width:100%;aspect-ratio:1080/1620;border-radius:16px;background:#ffe0ef;border:1px solid #ffd3e7}
 h2{font-size:20px;margin:22px 0 8px}
 #cap{white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;border:1px solid #ffd3e7;border-radius:14px;padding:14px;font-size:17px;margin:0}
 button,a.b{font:inherit;min-height:50px;border-radius:14px;border:2px solid #c2185b;background:#fff;color:#a01049;cursor:pointer;display:flex;align-items:center;justify-content:center;text-decoration:none;padding:8px 12px;text-align:center}
@@ -58,11 +58,13 @@ async function sheet(){for(let n=0;n<2;n++)try{
   const m={};for(const r of rows){const id=(r[I]||'').trim();if(id)m[id]={name:(r[N]||'').trim(),cat:(r[C]||'').trim(),price:parseInt((r[P]||'').replace(/[^0-9]/g,''),10)||0,note:(r[X]||'').trim(),show:!/^(no|n|hide|0|false)$/i.test((r[S]||'').trim())}}
   return m}catch(e){}return null}
 const load=u=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u});
-async function photo(id){const f=await load('/img/full/'+id+'.jpg');
-  // 800px files are old catalogue cards: the 640px version is the same picture without the text strip
-  if(f&&f.naturalWidth!==800)return f;return await load('/img/'+id+'.webp')||f}
+// Photos come straight from the website, so a photo changed there changes here too.
+// Old catalogue cards (800px wide, text strip on top) are cropped to the photo by crops.json.
+async function photo(id){const im=await load('/img/full/'+id+'.jpg')||await load('/img/'+id+'.webp');if(!im)return null;
+  const w=im.naturalWidth,h=im.naturalHeight,c=crops[id];return c&&w===800&&h===c[4]?{im,x:c[0],y:c[1],w:c[2],h:c[3]}:{im,x:0,y:0,w,h}}
 
 let plan;try{plan=await(await fetch('plan.json?t='+Date.now(),{cache:'no-store'})).json()}catch(e){$('msg').textContent='पोस्ट नहीं खुली। इंटरनेट देखकर पेज दोबारा खोलें।';return}
+let crops={};try{crops=await(await fetch('crops.json?t='+Date.now())).json()}catch(e){}
 const live=await sheet();
 const S=live||{};
 if(!live){for(const id in plan.base)S[id]={name:'',cat:'',price:plan.base[id],note:'',show:true};$('warn').hidden=false;$('warn').textContent='Google Sheet नहीं खुली, इसलिए प्राइस पुराने हो सकते हैं। भेजने से पहले पेज दोबारा खोलें।'}
@@ -91,7 +93,7 @@ $('cap').textContent=cap;
 /* ---------- picture ---------- */
 await Promise.all([600,800].flatMap(w=>['Aa₹1','ગુજરાતી'].map(t=>document.fonts.load(w+' 40px HV',t))));
 const logo=await load('/img/logo.webp');
-const W=1080,HH=1500,cv=document.createElement('canvas');cv.width=W;cv.height=HH;const g=cv.getContext('2d');
+const W=1080,HH=1620,cv=document.createElement('canvas');cv.width=W;cv.height=HH;const g=cv.getContext('2d');
 const rr=(x,y,w,h,r)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()};
 const font=(s,w=800)=>g.font=`${w} ${s}px HV,"Noto Sans Gujarati",sans-serif`;
 const fit=(t,s,max,w=800)=>{font(s,w);while(g.measureText(t).width>max&&s>24){s-=2;font(s,w)}return s};
@@ -103,24 +105,26 @@ if(logo){g.save();g.beginPath();g.arc(104,93,70,0,7);g.fillStyle='#fff';g.fill()
 g.textBaseline='alphabetic';g.fillStyle='#4a1238';g.textAlign='left';
 fit(day.title+' '+day.emoji,68,850);g.fillText(day.title+' '+day.emoji,200,92);
 g.fillStyle='#a01049';fit(day.hook,40,850,600);g.fillText(day.hook,200,148);
-const pic=(im,x,y,w,h)=>{g.save();rr(x,y,w,h,18);g.clip();g.fillStyle='#fff';g.fillRect(x,y,w,h);const s=Math.min(w/im.naturalWidth,h/im.naturalHeight),a=im.naturalWidth*s,b=im.naturalHeight*s;g.drawImage(im,x+(w-a)/2,y+(h-b)/2,a,b);g.restore()};
+// whole photo, never cropped; a soft blur of the same photo fills any space at the sides
+const pic=(p,x,y,w,h)=>{g.save();rr(x,y,w,h,18);g.clip();const t=document.createElement('canvas');t.width=12;t.height=8;t.getContext('2d').drawImage(p.im,p.x,p.y,p.w,p.h,0,0,12,8);g.imageSmoothingQuality='high';g.drawImage(t,1,1,10,6,x,y,w,h);g.fillStyle='rgba(255,255,255,.35)';g.fillRect(x,y,w,h);
+  const s=Math.min(w/p.w,h/p.h),a=p.w*s,b=p.h*s;g.drawImage(p.im,p.x,p.y,p.w,p.h,x+(w-a)/2,y+(h-b)/2,a,b);g.restore()};
 const num=(k,x,y)=>{g.beginPath();g.arc(x,y,32,0,7);g.fillStyle='#c2185b';g.fill();g.lineWidth=5;g.strokeStyle='#fff';g.stroke();g.fillStyle='#fff';g.textAlign='center';font(40);g.fillText(k,x,y+14);g.textAlign='left'};
 const was=(i,x,y,s)=>{font(s,600);const t='₹'+i.was,w=g.measureText(t).width;g.fillStyle='#8a3f6e';g.fillText(t,x,y);g.fillRect(x-3,y-s*.3,w+6,4);return w};
 const M=24;
-if(list[0]){const i=list[0],y=206,h=372;g.fillStyle='#fff';rr(M,y,W-2*M,h,28);g.fill();pic(i.im,M+12,y+12,492,h-24);num(1,M+36,y+36);
+if(list[0]){const i=list[0],y=206,h=412;g.fillStyle='#fff';rr(M,y,W-2*M,h,28);g.fill();pic(i.im,M+12,y+12,492,h-24);num(1,M+36,y+36);
   const x=M+532,mw=W-M-x-20;g.fillStyle='#4a1238';const [L,s]=wrap(i.n,56,mw,3);const lh=s*1.2;const tot=L.length*lh+(i.qty?44:0)+(i.was?50:0)+116;let ty=y+(h-tot)/2+s*.86;
   for(const l of L){g.fillText(l,x,ty);ty+=lh}
   if(i.qty){font(34,600);g.fillStyle='#8a3f6e';g.fillText(i.qty,x,ty-6);ty+=44}
   if(i.was){was(i,x,ty,42);ty+=50}
   const ps=fit(rs(i),70,mw-48),pw=g.measureText(rs(i)).width+48;g.fillStyle='#c2185b';rr(x,ty-s*.86+14,pw,98,22);g.fill();g.fillStyle='#fff';g.fillText(rs(i),x+24,ty-s*.86+14+49+ps*.33)}
-const cw=(W-3*M)/2,ch=392;
-list.slice(1).forEach((i,k)=>{const x=M+(k%2)*(cw+M),y=598+(k>>1)*(ch+18);g.fillStyle='#fff';rr(x,y,cw,ch,28);g.fill();pic(i.im,x+12,y+12,cw-24,270);num(k+2,x+36,y+36);
+const cw=(W-3*M)/2,ch=432;
+list.slice(1).forEach((i,k)=>{const x=M+(k%2)*(cw+M),y=636+(k>>1)*(ch+18);g.fillStyle='#fff';rr(x,y,cw,ch,28);g.fill();pic(i.im,x+12,y+12,cw-24,320);num(k+2,x+36,y+36);
   fit(rs(i),50,200);const ps=parseInt(g.font.split(' ')[1]),pw=g.measureText(rs(i)).width+36;const px=x+cw-12-pw;
-  g.fillStyle='#c2185b';rr(px,y+300,pw,72,18);g.fill();g.fillStyle='#fff';g.fillText(rs(i),px+18,y+336+ps*.33);
-  const mw=px-x-34,sub=i.was||i.qty;g.fillStyle='#4a1238';const [L,s]=wrap(i.n,40,mw,sub?1:2),lh=s*1.12;let ty=y+336+s*.33-(L.length-1+(sub?1:0))*lh/2;
+  g.fillStyle='#c2185b';rr(px,y+346,pw,72,18);g.fill();g.fillStyle='#fff';g.fillText(rs(i),px+18,y+382+ps*.33);
+  const mw=px-x-34,sub=i.was||i.qty;g.fillStyle='#4a1238';const [L,s]=wrap(i.n,40,mw,sub?1:2),lh=s*1.12;let ty=y+382+s*.33-(L.length-1+(sub?1:0))*lh/2;
   for(const l of L){g.fillText(l,x+20,ty);ty+=lh}
   if(i.was)was(i,x+20,ty,34);else if(i.qty){font(32,600);g.fillStyle='#8a3f6e';g.fillText(i.qty,x+20,ty)}});
-g.fillStyle='#7a1f5c';g.fillRect(0,1408,W,92);g.fillStyle='#fff';g.textAlign='center';fit('WhatsApp 79846 01665   •   honeyvariety.com',44,W-80);g.fillText('WhatsApp 79846 01665   •   honeyvariety.com',W/2,1469);
+g.fillStyle='#7a1f5c';g.fillRect(0,1528,W,92);g.fillStyle='#fff';g.textAlign='center';fit('WhatsApp 79846 01665   •   honeyvariety.com',44,W-80);g.fillText('WhatsApp 79846 01665   •   honeyvariety.com',W/2,1589);
 
 const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92)),url=URL.createObjectURL(blob),file=new File([blob],'honey-variety-'+today+'.jpg',{type:'image/jpeg'});
 $('img').src=url;$('save').href=url;$('save').download=file.name;
