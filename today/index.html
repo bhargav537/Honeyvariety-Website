@@ -17,7 +17,7 @@ body{margin:0;background:#fff5fa;color:#4a1238;font:18px/1.5 HV,"Noto Sans Devan
 main{max-width:520px;margin:0 auto;padding:18px 16px}
 h1{font-size:26px;line-height:1.25;margin:0 0 2px}
 .date{margin:0 0 14px;color:#8a3f6e}
-#img{display:block;width:100%;aspect-ratio:1080/1620;border-radius:16px;background:#ffe0ef;border:1px solid #ffd3e7}
+#img{display:block;width:100%;aspect-ratio:1080/1648;border-radius:16px;background:#ffe0ef;border:1px solid #ffd3e7}
 h2{font-size:20px;margin:22px 0 8px}
 #cap{white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;border:1px solid #ffd3e7;border-radius:14px;padding:14px;font-size:17px;margin:0}
 button,a.b{font:inherit;min-height:50px;border-radius:14px;border:2px solid #c2185b;background:#fff;color:#a01049;cursor:pointer;display:flex;align-items:center;justify-content:center;text-decoration:none;padding:8px 12px;text-align:center}
@@ -71,7 +71,7 @@ if(!live){for(const id in plan.base)S[id]={name:'',cat:'',price:plan.base[id],no
 const keys=Object.keys(plan.days).sort();
 // no plan for this date: reuse the stored days in turn, with a neutral title
 let day=plan.days[today];
-if(!day){const d=plan.days[keys[Math.floor(Date.parse(today)/864e5)%keys.length]];day={title:'આજના 5 ખાસ પ્રોડક્ટ્સ',emoji:'🎁',hook:'ઘર અને બાળકો માટે કામની ચીજો!',items:d.items}}
+if(!day){const d=plan.days[keys[Math.floor(Date.parse(today)/864e5)%keys.length]];day={title:'આજના 6 ખાસ પ્રોડક્ટ્સ',emoji:'🎁',hook:'ઘર અને બાળકો માટે કામની ચીજો!',items:d.items}}
 // a product without a price is allowed: it is shown with no price at all
 const ok=id=>S[id]&&S[id].show;
 const names={};for(const k of keys)for(const i of plan.days[k].items)names[i.id]=i;for(const i of plan.spare)names[i.id]=i;
@@ -79,7 +79,7 @@ const names={};for(const k of keys)for(const i of plan.days[k].items)names[i.id]
 const extra=live?Object.keys(S).filter(id=>ok(id)&&!/festive/i.test(S[id].cat)&&(!(id in plan.base)||(S[id].price>0&&S[id].price<plan.base[id]))).map(id=>({e:'✨',n:S[id].name,...names[id],id,was:plan.base[id]||0})):[];
 const list=[];
 for(const it of [...extra.slice(0,3),...day.items,...plan.spare]){
-  if(list.length>=5)break;if(!ok(it.id)||list.some(x=>x.id===it.id))continue;
+  if(list.length>=6)break;if(!ok(it.id)||list.some(x=>x.id===it.id))continue;
   const im=await photo(it.id);if(!im)continue;
   const s=S[it.id],m=s.note.match(/^(\d+)\s*(pieces?|pcs?)$/i);
   list.push({...it,im,price:s.price,from:/starting/i.test(s.note),qty:m?m[1]+' પીસ':'',was:s.price&&it.was>s.price?it.was:0})}
@@ -94,7 +94,7 @@ $('cap').textContent=cap;
 /* ---------- picture ---------- */
 await Promise.all([600,800].flatMap(w=>['Aa₹1','ગુજરાતી'].map(t=>document.fonts.load(w+' 40px HV',t))));
 const logo=await load('/img/logo.webp');
-const W=1080,HH=1620,cv=document.createElement('canvas');cv.width=W;cv.height=HH;const g=cv.getContext('2d');
+const W=1080,HH=1648,cv=document.createElement('canvas');cv.width=W;cv.height=HH;const g=cv.getContext('2d');
 const rr=(x,y,w,h,r)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()};
 const font=(s,w=800)=>g.font=`${w} ${s}px HV,"Noto Sans Gujarati",sans-serif`;
 const fit=(t,s,max,w=800)=>{font(s,w);while(g.measureText(t).width>max&&s>24){s-=2;font(s,w)}return s};
@@ -112,20 +112,14 @@ const pic=(p,x,y,w,h)=>{g.save();rr(x,y,w,h,18);g.clip();const t=document.create
 const num=(k,x,y)=>{g.beginPath();g.arc(x,y,32,0,7);g.fillStyle='#c2185b';g.fill();g.lineWidth=5;g.strokeStyle='#fff';g.stroke();g.fillStyle='#fff';g.textAlign='center';font(40);g.fillText(k,x,y+14);g.textAlign='left'};
 const was=(i,x,y,s)=>{font(s,600);const t='₹'+i.was,w=g.measureText(t).width;g.fillStyle='#8a3f6e';g.fillText(t,x,y);g.fillRect(x-3,y-s*.3,w+6,4);return w};
 const M=24;
-if(list[0]){const i=list[0],y=206,h=412;g.fillStyle='#fff';rr(M,y,W-2*M,h,28);g.fill();pic(i.im,M+12,y+12,492,h-24);num(1,M+36,y+36);
-  const x=M+532,mw=W-M-x-20;g.fillStyle='#4a1238';const [L,s]=wrap(i.n,56,mw,3);const lh=s*1.2;const tot=L.length*lh+(i.qty?44:0)+(i.was?50:0)+(i.price?116:0);let ty=y+(h-tot)/2+s*.86;
-  for(const l of L){g.fillText(l,x,ty);ty+=lh}
-  if(i.qty){font(34,600);g.fillStyle='#8a3f6e';g.fillText(i.qty,x,ty-6);ty+=44}
-  if(i.was){was(i,x,ty,42);ty+=50}
-  if(i.price){const ps=fit(rs(i),70,mw-48),pw=g.measureText(rs(i)).width+48;g.fillStyle='#c2185b';rr(x,ty-s*.86+14,pw,98,22);g.fill();g.fillStyle='#fff';g.fillText(rs(i),x+24,ty-s*.86+14+49+ps*.33)}}
 const cw=(W-3*M)/2,ch=432;
-list.slice(1).forEach((i,k)=>{const x=M+(k%2)*(cw+M),y=636+(k>>1)*(ch+18);g.fillStyle='#fff';rr(x,y,cw,ch,28);g.fill();pic(i.im,x+12,y+12,cw-24,320);num(k+2,x+36,y+36);
+list.forEach((i,k)=>{const x=M+(k%2)*(cw+M),y=206+(k>>1)*(ch+18);g.fillStyle='#fff';rr(x,y,cw,ch,28);g.fill();pic(i.im,x+12,y+12,cw-24,320);num(k+1,x+36,y+36);
   let px=x+cw;if(i.price){fit(rs(i),50,200);const ps=parseInt(g.font.split(' ')[1]),pw=g.measureText(rs(i)).width+36;px=x+cw-12-pw;
   g.fillStyle='#c2185b';rr(px,y+346,pw,72,18);g.fill();g.fillStyle='#fff';g.fillText(rs(i),px+18,y+382+ps*.33)}
   const mw=px-x-34,sub=i.was||i.qty;g.fillStyle='#4a1238';const [L,s]=wrap(i.n,40,mw,sub?1:2),lh=s*1.12;let ty=y+382+s*.33-(L.length-1+(sub?1:0))*lh/2;
   for(const l of L){g.fillText(l,x+20,ty);ty+=lh}
   if(i.was)was(i,x+20,ty,34);else if(i.qty){font(32,600);g.fillStyle='#8a3f6e';g.fillText(i.qty,x+20,ty)}});
-g.fillStyle='#7a1f5c';g.fillRect(0,1528,W,92);g.fillStyle='#fff';g.textAlign='center';fit('WhatsApp 79846 01665   •   honeyvariety.com',44,W-80);g.fillText('WhatsApp 79846 01665   •   honeyvariety.com',W/2,1589);
+g.fillStyle='#7a1f5c';g.fillRect(0,1556,W,92);g.fillStyle='#fff';g.textAlign='center';fit('WhatsApp 79846 01665   •   honeyvariety.com',44,W-80);g.fillText('WhatsApp 79846 01665   •   honeyvariety.com',W/2,1617);
 
 const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92)),url=URL.createObjectURL(blob),file=new File([blob],'honey-variety-'+today+'.jpg',{type:'image/jpeg'});
 $('img').src=url;$('save').href=url;$('save').download=file.name;
