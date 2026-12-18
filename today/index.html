@@ -17,7 +17,7 @@ body{margin:0;background:#fff5fa;color:#4a1238;font:18px/1.5 HV,"Noto Sans Devan
 main{max-width:520px;margin:0 auto;padding:18px 16px}
 h1{font-size:26px;line-height:1.25;margin:0 0 2px}
 .date{margin:0 0 14px;color:#8a3f6e}
-#img{display:block;width:100%;aspect-ratio:1080/1648;border-radius:16px;background:#ffe0ef;border:1px solid #ffd3e7}
+#img,#vid{display:block;width:100%;aspect-ratio:1080/1648;border-radius:16px;background:#ffe0ef;border:1px solid #ffd3e7}
 h2{font-size:20px;margin:22px 0 8px}
 #cap{white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;border:1px solid #ffd3e7;border-radius:14px;padding:14px;font-size:17px;margin:0}
 button,a.b{font:inherit;min-height:50px;border-radius:14px;border:2px solid #c2185b;background:#fff;color:#a01049;cursor:pointer;display:flex;align-items:center;justify-content:center;text-decoration:none;padding:8px 12px;text-align:center}
@@ -27,6 +27,7 @@ button,a.b{font:inherit;min-height:50px;border-radius:14px;border:2px solid #c21
 #send{width:100%;min-height:60px;border:0;background:#14804a;color:#fff;font-size:22px;font-weight:800}
 #send:disabled{background:#8f7a88}
 #msg{margin:0 0 8px;font-size:16px;line-height:1.35;text-align:center;min-height:22px}
+.po{width:100%;margin-top:8px;justify-content:flex-start;text-align:left}.po.q{border-color:#4a1238;color:#4a1238}
 .warn{background:#fff0c2;border-radius:12px;padding:10px 14px;margin:0 0 14px}
 :focus-visible{outline:3px solid #4a1238;outline-offset:2px}
 </style>
@@ -36,10 +37,21 @@ button,a.b{font:inherit;min-height:50px;border-radius:14px;border:2px solid #c21
 <h1>आज की WhatsApp पोस्ट</h1>
 <p class="date" id="date"></p>
 <p class="warn" id="warn" hidden></p>
-<img id="img" alt="आज की पोस्ट की फोटो">
+<img id="img" alt="आज की पोस्ट की फोटो"><video id="vid" controls playsinline hidden></video>
 <h2>कैप्शन</h2>
 <p id="cap" lang="gu"></p>
 <div class="two"><button id="copy">कैप्शन कॉपी करें</button><a class="b" id="save" role="button">फोटो सेव करें</a></div>
+<section id="ben" hidden>
+<h2>आज ये भी भेजें: ग्रुप के फ़ायदे 💛</h2>
+<img id="bimg" alt="ग्रुप के फ़ायदे वाला पोस्टर" style="display:block;width:100%;border-radius:16px">
+<p id="bcap" lang="gu" style="white-space:pre-wrap;background:#fff;border:1px solid #ffd3e7;border-radius:14px;padding:14px;font-size:17px"></p>
+<button id="bsend" style="width:100%;background:#14804a;color:#fff;border:0;font-weight:800">यह पोस्टर भी WhatsApp पर भेजें</button>
+</section>
+<section id="poll" hidden>
+<h2>आज का Poll भी डालें 📊</h2>
+<p class="warn">WhatsApp में Poll सिर्फ़ ग्रुप के अंदर बनता है: ग्रुप खोलें → 📎 → <b>Poll</b>. नीचे सवाल और जवाब दबाने से कॉपी होंगे, फिर वहाँ पेस्ट करें।</p>
+<div id="pq"></div>
+</section>
 </main>
 <div class="bar"><div><p id="msg" role="status">पोस्ट तैयार हो रही है…</p><button id="send" disabled>WhatsApp पर भेजें</button></div></div>
 <script>
@@ -86,9 +98,9 @@ for(const it of [...extra.slice(0,3),...day.items,...plan.spare]){
 const rs=i=>'₹'+i.price.toLocaleString('en-IN')+(i.from?' થી શરૂ':'');
 
 /* ---------- caption ---------- */
-const cap=[`${day.emoji} *${day.title}* ${day.emoji}`,day.hook,'',
+let cap=[`${day.emoji} *${day.title}* ${day.emoji}`,day.hook,'',
  ...list.map((i,k)=>`${k+1}) ${i.e} ${i.n}${i.qty?' ('+i.qty+')':''}${i.price?` – ${i.was?`~₹${i.was}~ `:''}*${rs(i)}*${i.was?' 🔻':''}`:''}`),'',
- '👉 ગમે તે ચીજનો *નંબર* લખીને મોકલો:','📲 wa.me/917984601665','🛍️ honeyvariety.com','📍 Honey Variety, અટલાદરા, વડોદરા'].join('\n');
+ '👉 ગમે તે ચીજનો *નંબર* લખીને મોકલો:','💛 ગ્રુપ મેમ્બર્સ માટે હંમેશા બેસ્ટ પ્રાઇસ','📲 wa.me/917984601665','🛍️ honeyvariety.com','📍 Honey Variety, અટલાદરા, વડોદરા'].join('\n');
 $('cap').textContent=cap;
 
 /* ---------- picture ---------- */
@@ -121,9 +133,35 @@ list.forEach((i,k)=>{const x=M+(k%2)*(cw+M),y=206+(k>>1)*(ch+18);g.fillStyle='#f
   if(i.was)was(i,x+20,ty,34);else if(i.qty){font(32,600);g.fillStyle='#8a3f6e';g.fillText(i.qty,x+20,ty)}});
 g.fillStyle='#7a1f5c';g.fillRect(0,1556,W,92);g.fillStyle='#fff';g.textAlign='center';fit('WhatsApp 79846 01665   •   honeyvariety.com',44,W-80);g.fillText('WhatsApp 79846 01665   •   honeyvariety.com',W/2,1617);
 
-const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92)),url=URL.createObjectURL(blob),file=new File([blob],'honey-variety-'+today+'.jpg',{type:'image/jpeg'});
-$('img').src=url;$('save').href=url;$('save').download=file.name;
-window.__post={list:list.map(i=>[i.id,i.price,i.was]),cap};
+let blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92)),url=URL.createObjectURL(blob),file=new File([blob],'honey-variety-'+today+'.jpg',{type:'image/jpeg'});
+$('img').src=url;
+/* video day: the reel file sits in today/media/. If it is missing, the poster above is used. */
+if(day.video)try{const r=await fetch('media/'+day.video);if(r.ok){const b=await r.blob();if(b.size>2e4&&/video/i.test(b.type||"video")){blob=b;url=URL.createObjectURL(b);file=new File([b],'honey-variety-'+today+'.mp4',{type:'video/mp4'});
+  $('img').hidden=true;$('vid').hidden=false;$('vid').src=url;$('save').textContent='वीडियो सेव करें';
+  cap=[day.vcap||`🎬 ${day.title}`,'',...list.length?['👉 ગમે તે ચીજ માટે WhatsApp કરો:']:[], '💛 ગ્રુપ મેમ્બર્સ માટે હંમેશા બેસ્ટ પ્રાઇસ','📲 wa.me/917984601665','🛍️ honeyvariety.com','📍 Honey Variety, અટલાદરા, વડોદરા'].join('\n');$('cap').textContent=cap}}}catch(e){}
+$('save').href=url;$('save').download=file.name;
+window.__post={list:list.map(i=>[i.id,i.price,i.was]),cap,video:file.type==='video/mp4',poll:!!day.poll};
+/* group benefits poster: a second message on some Sundays */
+if(day.benefits){const B=document.createElement('canvas');B.width=1080;B.height=1350;const b=B.getContext('2d');
+  b.fillStyle='#ffe0ef';b.fillRect(0,0,1080,1350);b.fillStyle='#ffd23f';b.fillRect(0,0,1080,300);
+  if(logo){b.save();b.beginPath();b.arc(540,92,70,0,7);b.fillStyle='#fff';b.fill();b.beginPath();b.arc(540,92,64,0,7);b.clip();b.drawImage(logo,476,28,128,128);b.restore()}
+  const F=(s,w=800)=>b.font=`${w} ${s}px HV,"Noto Sans Gujarati",sans-serif`;b.textAlign='center';b.fillStyle='#4a1238';
+  F(60);b.fillText('અમારા WhatsApp ગ્રુપના ફાયદા',540,232);F(36,600);b.fillStyle='#a01049';b.fillText('તમે ગ્રુપમાં છો, એટલે ખાસ છો 💛',540,282);
+  const rows=[['💛','બેસ્ટ પ્રાઇસ','ગ્રુપ મેમ્બર્સ માટે સૌથી સારો ભાવ'],['🎬','ફ્રી વીડિયો ઇન્વિટેશન','તમારા પ્રસંગ માટે, બિલકુલ ફ્રી'],['🆕','નવો સ્ટોક સૌથી પહેલા','દુકાનમાં આવે એ પહેલા તમને ખબર'],['📲','WhatsApp પર સીધો ઓર્ડર','નંબર લખો, બાકી અમે સંભાળીશું']];
+  rows.forEach(([e,t,s],k)=>{const y=340+k*200;b.fillStyle='#fff';b.beginPath();b.roundRect(60,y,960,176,28);b.fill();
+    b.beginPath();b.arc(160,y+88,62,0,7);b.fillStyle='#c2185b';b.fill();b.font='64px "Noto Color Emoji",sans-serif';b.textAlign='center';b.fillStyle='#fff';b.fillText(e,160,y+110);
+    b.textAlign='left';b.fillStyle='#4a1238';F(52);b.fillText(t,250,y+78);b.fillStyle='#8a3f6e';F(36,600);b.fillText(s,250,y+132);b.textAlign='center'});
+  b.fillStyle='#7a1f5c';b.fillRect(0,1150,1080,200);b.fillStyle='#fff';F(50);b.fillText('દોસ્તો અને પરિવારને પણ જોડો 👇',540,1232);F(40,600);b.fillText('WhatsApp 79846 01665  •  honeyvariety.com',540,1300);
+  const bb=await new Promise(r=>B.toBlob(r,'image/jpeg',.92)),bf=new File([bb],'honey-variety-group-'+today+'.jpg',{type:'image/jpeg'});
+  const bcap=['💛 *Honey Variety WhatsApp ગ્રુપ* 💛','','✅ ગ્રુપ મેમ્બર્સ માટે બેસ્ટ પ્રાઇસ','🎬 ફ્રી વીડિયો ઇન્વિટેશન','🆕 નવો સ્ટોક સૌથી પહેલા','📲 WhatsApp પર સીધો ઓર્ડર','','👇 દોસ્તો અને પરિવારને આ લિંક મોકલો:','https://chat.whatsapp.com/IopkGbE7nfUIH1B8neji2j'].join('\n');
+  $('ben').hidden=false;$('bimg').src=URL.createObjectURL(bb);$('bcap').textContent=bcap;
+  $('bsend').onclick=async()=>{try{await navigator.clipboard.writeText(bcap)}catch(e){}
+    if(navigator.canShare&&navigator.canShare({files:[bf]}))navigator.share({files:[bf],text:bcap}).catch(()=>{});else{const a=document.createElement('a');a.href=$('bimg').src;a.download=bf.name;a.click()}};
+  window.__post.ben=bf.size}
+/* poll */
+if(day.poll){$('poll').hidden=false;const box=$('pq');
+  [[day.poll.q,'q'],...day.poll.o.map(o=>[o,''])].forEach(([t,c],k)=>{const b=document.createElement('button');b.className='po '+c;b.textContent=(k?k+'. ':'❓ ')+t;
+    b.onclick=async()=>{try{await navigator.clipboard.writeText(t)}catch(e){}b.textContent='✓ कॉपी: '+t};box.append(b)})}
 
 /* ---------- buttons ---------- */
 const say=t=>$('msg').textContent=t;
