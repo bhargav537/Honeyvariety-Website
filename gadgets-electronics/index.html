@@ -63,6 +63,15 @@ button,input,select{font:inherit;color:inherit}
 .slides{display:grid;grid-auto-flow:column;grid-auto-columns:100%;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:28px;scrollbar-width:none;box-shadow:0 8px 0 var(--line)}
 .slides::-webkit-scrollbar{display:none}
 .slide{scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:20px;padding:clamp(24px,4vw,52px);min-height:clamp(380px,38vw,440px);position:relative;overflow:hidden}
+.s0{background:linear-gradient(135deg,#dff3ff 0%,#bfe6ff 55%,#ffe0ef 100%)}
+.s0::before{content:"❄  ❅  ❆  ❄  ❅";position:absolute;top:10px;left:4%;right:4%;font-size:30px;letter-spacing:.6em;color:#fff;opacity:.85;white-space:nowrap;overflow:hidden;pointer-events:none}
+.s0 .price{display:inline-block;background:#4a1238;color:#ffd23f;font-weight:700;padding:4px 12px;border-radius:10px;margin-bottom:16px;font-size:15px}
+.wpics{display:grid;grid-template-columns:1fr 1fr;gap:14px;position:relative;z-index:1;width:100%;max-width:400px;justify-self:center}
+.wpics a{display:block;background:#fff;border-radius:20px;border:5px solid #fff;box-shadow:0 10px 24px rgba(30,80,120,.22);text-decoration:none;color:#4a1238;font-weight:600;font-size:13px;text-align:center;overflow:hidden}
+.wpics img{width:100%;aspect-ratio:1;object-fit:contain;display:block;background:#fff}
+.wpics span{display:block;padding:6px 4px 4px}
+.wpics a:first-child{grid-row:span 2;align-self:center}
+@media(max-width:760px){.wpics{grid-template-columns:1fr 1fr 1fr;max-width:none}.wpics a:first-child{grid-row:auto}}
 .s1{background:var(--pink)}.s2{background:#ffd23f}.s3{background:#7fd6ff}
 .slide>div:first-child{position:relative;z-index:1;color:#4a1238}
 .kick{display:inline-block;background:#fff;font-weight:600;font-size:14px;padding:6px 14px;border-radius:999px}
@@ -122,20 +131,24 @@ button,input,select{font:inherit;color:inherit}
         <a class="chat" href="https://wa.me/917984601665?text=Hello%20Honey%20Variety%2C%20I%20have%20a%20question" target="_blank" rel="noopener" aria-label="Chat on WhatsApp, 79846 01665"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg><span>79846 01665</span></a>
       </div>
     </div>
-    <nav class="menu" aria-label="Main"><a href="#newh">New Arrivals</a><a href="#shop" data-go="Kids & Toys">Kids &amp; Toys</a><a href="#shop" data-go="Custom Gifts">Custom Gifts</a><a href="#shop" data-go="Return Gifts">Return Gifts</a><a href="#shop" data-go="Bottles & Tiffins">Bottles &amp; Tumblers</a><a href="#shop" data-go="Home & Kitchen">Home &amp; Kitchen</a><a href="#shop" data-go="All">Shop All</a></nav>
+    <nav class="menu" aria-label="Main"><a href="#shop" data-go="Winter Collection">❄️ Winter</a><a href="#newh">New Arrivals</a><a href="#shop" data-go="Kids & Toys">Kids &amp; Toys</a><a href="#shop" data-go="Custom Gifts">Custom Gifts</a><a href="#shop" data-go="Return Gifts">Return Gifts</a><a href="#shop" data-go="Bottles & Tiffins">Bottles &amp; Tumblers</a><a href="#shop" data-go="Home & Kitchen">Home &amp; Kitchen</a><a href="#shop" data-go="All">Shop All</a></nav>
   </div>
 </div>
 <header class="wrap slider" aria-roledescription="carousel" aria-label="Highlights">
   <div class="slides" id="slides">
-    <section class="slide s1" aria-label="1 of 3">
+    <section class="slide s0" aria-label="1 of 4">
+      <div><span class="kick">❄️ December Special</span><h2>Winter Collection is here!</h2><p>Earmuffs, caps, heating pads, lint removers, hot-cold bottles &amp; more to keep your family warm this winter.</p><span class="price">Starting ₹100 only</span><br><a class="cta" href="#shop" data-go="Winter Collection">Shop Winter Collection</a></div>
+      <div class="wpics"><a href="/p/pkids-earmuffs.html"><img src="/img/pkids-earmuffs.webp" alt="Kids winter earmuffs"><span>Kids Earmuffs</span></a><a href="/p/pwinter-cap-combo.html"><img src="/img/pwinter-cap-combo.webp" alt="Winter cap and neck warmer combo"><span>Cap + Neck Warmer</span></a><a href="/p/p49.html"><img src="/img/p49.webp" alt="Electric heating pad"><span>Heating Pad</span></a></div>
+    </section>
+    <section class="slide s1" aria-label="2 of 4">
       <div><span class="kick">Welcome to Honey Variety</span><h1>Sweet gifts, happy toys &amp; everyday finds</h1><p>Toys, return gifts and handy things for home, travel and car, at sweet prices.</p><a class="cta" href="#shop" data-go="All">Shop all products</a></div>
       <div class="pics"><div class="a"><img src="/img/shop.webp" alt="Honey Variety gifts and toys shop front, Atladra Vadodara"></div><div class="b"><img src="/img/p109.webp" alt="Kids toys at Honey Variety"></div></div>
     </section>
-    <section class="slide s2" aria-label="2 of 3">
+    <section class="slide s2" aria-label="3 of 4">
       <div><span class="kick">Made with your photos</span><h2>Personalised gifts made with love</h2><p>Name tumblers, photo mugs, cushions, engraved frames and gift hampers.</p><a class="cta" href="#shop" data-go="Custom Gifts">See custom gifts</a></div>
       <div class="pics wide"><div class="a"><img src="/img/p248.webp" alt="Personalised name tumbler"></div><div class="b"><img src="/img/p243.webp" alt="Custom gifts at Honey Variety"></div></div>
     </section>
-    <section class="slide s3" aria-label="3 of 3">
+    <section class="slide s3" aria-label="4 of 4">
       <div><span class="kick">For little ones</span><h2>Toys &amp; fun that kids love</h2><p>Game consoles, art kits, night lamps, tents, chairs and more.</p><a class="cta" href="#shop" data-go="Kids & Toys">Shop kids &amp; toys</a></div>
       <div class="pics wide"><div class="a"><img src="/img/p107.webp" alt="Kids play tent house"></div><div class="b"><img src="/img/p117.webp" alt="Toys at Honey Variety Vadodara"></div></div>
     </section>
