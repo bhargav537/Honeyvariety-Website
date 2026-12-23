@@ -68,6 +68,8 @@ input:focus{border-color:var(--pink);outline:none}
 .photo .pv img{width:100%;height:100%;object-fit:cover}
 .photo input{position:absolute;opacity:0;width:1px;height:1px}
 .photo b{display:block;font-size:17px}.photo span{color:var(--mute);font-weight:600;font-size:14px}
+.thumbs{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.thumbs div{position:relative;width:72px;height:72px;border-radius:14px;overflow:hidden;border:2px solid var(--line)}.thumbs img{width:100%;height:100%;object-fit:cover}.thumbs button{position:absolute;top:2px;right:2px;width:24px;height:24px;border-radius:50%;border:0;background:#4a1238;color:#fff;font-size:14px;line-height:1;cursor:pointer;padding:0}
+.sub[disabled]{opacity:.7;cursor:wait}
 .consent{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:15px}
 .consent input{width:22px;height:22px;margin-top:2px;accent-color:var(--pink);flex:none}
 .err{color:#c0154f;font-weight:700;font-size:14px;margin-top:4px;min-height:1em}
@@ -125,49 +127,48 @@ footer a{color:var(--sun)}
   <section aria-labelledby="howh">
     <div class="sh"><h2 id="howh">How it works</h2><p>Takes less than 1 minute</p></div>
     <div class="steps">
-      <div class="step"><b>1</b><h3>Fill the form</h3><p>Child's name, photo, birth date and city</p></div>
-      <div class="step"><b>2</b><h3>Send on WhatsApp</h3><p>Your entry goes straight to Honey Variety on WhatsApp</p></div>
+      <div class="step"><b>1</b><h3>Fill the form</h3><p>Child's name, photos, birth date, city and your mobile number</p></div>
+      <div class="step"><b>2</b><h3>Submit</h3><p>Your entry is saved with Honey Variety in one tap</p></div>
       <div class="step"><b>3</b><h3>Win a gift 🎁</h3><p>In your child's birthday month, 5 lucky kids are picked for a FREE gift</p></div>
     </div>
   </section>
 
   <section id="register" aria-labelledby="regh">
-    <div class="sh"><h2 id="regh">Register your child</h2><p class="gu">બાળકની વિગત ભરો અને WhatsApp પર મોકલો</p></div>
+    <div class="sh"><h2 id="regh">Register your child</h2><p class="gu">બાળકની વિગત ભરો અને Submit કરો</p></div>
     <div class="formcard">
       <form id="bf" novalidate>
         <div class="grid">
           <div class="full">
             <label class="photo" for="ph">
               <div class="pv" id="pv">📷</div>
-              <div><b>Child's photo</b><span id="phs">Tap to choose a photo</span></div>
-              <input type="file" id="ph" accept="image/*">
+              <div><b>Child's photos <small style="font-weight:600;color:var(--mute)">(1 to 5)</small></b><span id="phs">Tap to choose photos</span></div>
+              <input type="file" id="ph" accept="image/*" multiple>
             </label>
+            <div class="thumbs" id="thumbs"></div>
             <div class="err" id="e-ph"></div>
           </div>
           <div><label class="f" for="nm">Child's name</label><input type="text" id="nm" autocomplete="off" placeholder="e.g. Aarav Patel"><div class="err" id="e-nm"></div></div>
           <div><label class="f" for="dob">Birth date</label><input type="date" id="dob"><div class="err" id="e-dob"></div></div>
           <div><label class="f" for="city">City / Area <small>(e.g. Atladra, Vadodara)</small></label><input type="text" id="city" autocomplete="address-level2" placeholder="Area, City"><div class="err" id="e-city"></div></div>
           <div><label class="f" for="pn">Parent's name</label><input type="text" id="pn" autocomplete="name" placeholder="Your name"><div class="err" id="e-pn"></div></div>
+          <div><label class="f" for="mob">Parent's mobile number <small>(WhatsApp)</small></label><input type="tel" id="mob" inputmode="numeric" autocomplete="tel" maxlength="14" placeholder="10-digit mobile number"><div class="err" id="e-mob"></div></div>
+          <div aria-hidden="true" style="position:absolute;left:-9999px"><input type="text" id="hp" tabindex="-1" autocomplete="off"></div>
           <div class="full">
             <label class="consent"><input type="checkbox" id="ok"> I am the parent/guardian. If my child wins, Honey Variety can show the child's first name, photo and city on this page and in the WhatsApp group</label>
             <div class="err" id="e-ok"></div>
           </div>
           <div class="full">
-            <button class="cta sub" type="submit"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Submit on WhatsApp</button>
+            <button class="cta sub" type="submit" id="subbtn">🎁 Submit entry</button>
             <p class="note">One entry per child · Your details are only used for Birthday Month</p>
           </div>
         </div>
       </form>
       <div class="done" id="done" hidden>
         <div class="em">🎉</div>
-        <h3>Almost done!</h3>
-        <p class="gu">WhatsApp ખુલ્યું છે, હવે આ 2 કામ કરો</p>
-        <ol>
-          <li>In WhatsApp, tap <b>Send ➤</b> to send your entry</li>
-          <li>Then send <b>your child's photo</b> in the same chat <span id="sharehint"></span></li>
-        </ol>
-        <button class="cta" type="button" id="share" hidden>📷 Send photo on WhatsApp</button><br>
-        <a class="cta alt" id="again" href="#">WhatsApp didn't open? Tap here</a><br>
+        <h3>Entry received!</h3>
+        <p class="gu">તમારી એન્ટ્રી મળી ગઈ છે</p>
+        <p style="font-weight:600">Thank you! <b id="dname"></b> is now in the Birthday Month draw for <b id="dmonth"></b><br><span style="color:var(--mute)">Entry no. <span id="did"></span></span></p>
+        <p style="font-weight:600;color:var(--mute)">Winners are announced in the first week of every month here and in our WhatsApp group</p>
         <a class="cta alt" href="#register" id="another">+ Register another child</a>
       </div>
     </div>
@@ -216,36 +217,48 @@ function renderWinners(){
 }
 renderWinners();
 
-let photo=null;
-$('#ph').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;photo=f;const u=URL.createObjectURL(f);$('#pv').innerHTML=`<img src="${u}" alt="">`;$('#phs').textContent=f.name.length>28?'Photo selected ✓':f.name+' ✓';$('#e-ph').textContent=''});
-
+const SCRIPT_URL='https://script.google.com/macros/s/AKfycbyhBCvfm0X5GvvVMVA65KQg3BtyukwUPv7CTc9abBeV7qZlpuDXdEnyrK_YODuMFaoB/exec';
+const MAXP=5;let photos=[];
+function drawThumbs(){
+  const th=$('#thumbs');th.innerHTML='';
+  photos.forEach((f,i)=>{const d=document.createElement('div');const im=document.createElement('img');im.src=URL.createObjectURL(f);im.alt='';const b=document.createElement('button');b.type='button';b.textContent='×';b.setAttribute('aria-label','Remove photo '+(i+1));b.onclick=()=>{photos.splice(i,1);drawThumbs()};d.append(im,b);th.append(d)});
+  $('#pv').innerHTML=photos.length?`<img src="${URL.createObjectURL(photos[0])}" alt="">`:'📷';
+  $('#phs').textContent=photos.length?`${photos.length} photo${photos.length>1?'s':''} selected${photos.length<MAXP?' · tap to add more':''}`:'Tap to choose photos';
+}
+$('#ph').addEventListener('change',e=>{
+  const fs=[...e.target.files].filter(f=>f.type.startsWith('image/'));
+  photos=photos.concat(fs).slice(0,MAXP);e.target.value='';
+  $('#e-ph').textContent=fs.length&&photos.length===MAXP?'Maximum 5 photos':'';drawThumbs();
+});
+function shrink(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file);const im=new Image();im.onload=()=>{const M=1280;let w=im.naturalWidth,h=im.naturalHeight;const k=Math.min(1,M/Math.max(w,h));w=Math.round(w*k);h=Math.round(h*k);const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.82).split(',')[1])};im.onerror=()=>rej(new Error('photo'));im.src=u})}
 function age(d){const b=new Date(d);let a=now.getFullYear()-b.getFullYear();const m=now.getMonth()-b.getMonth();if(m<0||(m===0&&now.getDate()<b.getDate()))a--;return a}
-function fmt(d){const b=new Date(d);return `${b.getDate()} ${MN[b.getMonth()]} ${b.getFullYear()}`}
-let waUrl='';
-$('#bf').addEventListener('submit',e=>{
+$('#bf').addEventListener('submit',async e=>{
   e.preventDefault();
-  const v={nm:$('#nm').value.trim(),dob:$('#dob').value,city:$('#city').value.trim(),pn:$('#pn').value.trim()};
+  const v={nm:$('#nm').value.trim(),dob:$('#dob').value,city:$('#city').value.trim(),pn:$('#pn').value.trim(),mob:$('#mob').value.replace(/\D/g,'').slice(-10)};
   const er={};
-  if(!photo)er.ph='Please add your child\'s photo';
+  if(!photos.length)er.ph='Please add at least 1 photo of your child';
   if(v.nm.length<2)er.nm='Please enter the child\'s name';
-  if(!v.dob)er.dob='Please choose the birth date';else{const a=age(v.dob);if(new Date(v.dob)>now)er.dob='Birth date can\'t be in the future';}
+  if(!v.dob)er.dob='Please choose the birth date';else if(new Date(v.dob)>now)er.dob='Birth date can\'t be in the future';
   if(v.city.length<2)er.city='Please enter your city or area';
   if(v.pn.length<2)er.pn='Please enter your name';
+  if(!/^[6-9]\d{9}$/.test(v.mob))er.mob='Please enter a valid 10-digit mobile number';
   if(!$('#ok').checked)er.ok='Please tick this box to continue';
-  ['ph','nm','dob','city','pn','ok'].forEach(k=>$('#e-'+k).textContent=er[k]||'');
+  ['ph','nm','dob','city','pn','mob','ok'].forEach(k=>$('#e-'+k).textContent=er[k]||'');
   const first=Object.keys(er)[0];if(first){(first==='ph'?$('#ph').closest('label'):$('#'+first)).scrollIntoView({behavior:'smooth',block:'center'});return}
-  const b=new Date(v.dob);
-  const msg=`🎂 *Birthday Month Entry*\n\n👧 Child: *${v.nm}*\n📅 Birth date: ${fmt(v.dob)} (${age(v.dob)} yrs)\n🎈 Birthday month: *${MN[b.getMonth()]}*\n📍 City/Area: ${v.city}\n🙋 Parent: ${v.pn}\n✅ Parent consent given\n\n📷 Sending my child's photo next`;
-  waUrl=`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`;
-  $('#again').href=waUrl;
-  const canShare=navigator.canShare&&navigator.canShare({files:[photo]});
-  $('#share').hidden=!canShare;
-  $('#sharehint').textContent=canShare?'(tap the button below and choose Honey Variety)':'(tap 📎 in WhatsApp and pick the photo)';
-  $('#bf').hidden=true;$('#done').hidden=false;$('#register').scrollIntoView({behavior:'smooth'});
-  window.open(waUrl,'_blank')||(location.href=waUrl);
+  const btn=$('#subbtn'),lbl=btn.innerHTML;btn.disabled=true;btn.textContent='Uploading photos…';
+  try{
+    const data=[];for(const f of photos)data.push({data:await shrink(f)});
+    btn.textContent='Saving your entry…';
+    const r=await fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({name:v.nm,dob:v.dob,city:v.city,parent:v.pn,phone:v.mob,hp:$('#hp').value,photos:data})});
+    const j=await r.json();
+    if(!j.ok)throw new Error(j.error||'failed');
+    $('#dname').textContent=v.nm;$('#dmonth').textContent=MN[new Date(v.dob).getMonth()];$('#did').textContent=j.id||'';
+    $('#bf').hidden=true;$('#done').hidden=false;$('#register').scrollIntoView({behavior:'smooth'});
+  }catch(err){
+    $('#e-ok').innerHTML='Sorry, the entry could not be saved. Please check your internet and try again, or <a href="https://wa.me/917984601665" style="color:inherit">message us on WhatsApp</a>';
+  }finally{btn.disabled=false;btn.innerHTML=lbl}
 });
-$('#share').addEventListener('click',async()=>{try{await navigator.share({files:[photo],text:`Photo for Birthday Month – ${$('#nm').value.trim()}`})}catch(e){}});
-$('#another').addEventListener('click',()=>{$('#bf').reset();photo=null;$('#pv').textContent='📷';$('#phs').textContent='Tap to choose a photo';$('#done').hidden=true;$('#bf').hidden=false});
+$('#another').addEventListener('click',()=>{$('#bf').reset();photos=[];drawThumbs();$('#done').hidden=true;$('#bf').hidden=false});
 </script>
 </body>
 </html>
