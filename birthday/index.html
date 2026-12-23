@@ -182,7 +182,7 @@ footer a{color:var(--sun)}
     <div class="rules">
       <h2 id="ruleh" style="font-size:24px">Rules</h2>
       <ul>
-        <li>For kids up to 12 years old</li>
+        <li>Open for kids of any age</li>
         <li>Every month, 5 kids whose birthday falls in that month are picked by lucky draw</li>
         <li>Winners are announced in the first week of the month here and in our WhatsApp group</li>
         <li>Collect the gift from Honey Variety, Atladra, within your child's birthday month</li>
@@ -228,7 +228,7 @@ $('#bf').addEventListener('submit',e=>{
   const er={};
   if(!photo)er.ph='Please add your child\'s photo';
   if(v.nm.length<2)er.nm='Please enter the child\'s name';
-  if(!v.dob)er.dob='Please choose the birth date';else{const a=age(v.dob);if(new Date(v.dob)>now)er.dob='Birth date can\'t be in the future';else if(a>12)er.dob='Birthday Month is for kids up to 12 years'}
+  if(!v.dob)er.dob='Please choose the birth date';else{const a=age(v.dob);if(new Date(v.dob)>now)er.dob='Birth date can\'t be in the future';}
   if(v.city.length<2)er.city='Please enter your city or area';
   if(v.pn.length<2)er.pn='Please enter your name';
   if(!$('#ok').checked)er.ok='Please tick this box to continue';
