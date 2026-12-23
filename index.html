@@ -160,7 +160,8 @@ button,input,select{font:inherit;color:inherit}
   <button class="sarr l" type="button" id="sprev" aria-label="Previous slide">‹</button><button class="sarr r" type="button" id="snext" aria-label="Next slide">›</button>
   <div class="dots" id="dots"></div>
 </header>
-<div class="wrap"><a class="bdband" href="/birthday/"><div><b>🎂 Birthday Month</b><span>Every month 5 lucky birthday kids get a FREE gift · દર મહિને 5 બાળકોને ફ્રી ગિફ્ટ</span></div><i>Register now →</i></a></div>
+<div class="wrap"><a class="bdband" href="/birthday/"><div><b>🎂 Birthday Month · <span class="bdom">January</span> birthdays</b><span>5 lucky kids get a FREE gift · Register by <span class="bdld">31 December</span></span></div><i>Register now →</i></a></div>
+<script>(()=>{const M=["January","February","March","April","May","June","July","August","September","October","November","December"],n=new Date(),l=new Date(n.getFullYear(),n.getMonth()+1,0);document.querySelectorAll(".bdom").forEach(e=>e.textContent=M[(n.getMonth()+1)%12]);document.querySelectorAll(".bdld").forEach(e=>e.textContent=l.getDate()+" "+M[l.getMonth()])})()</script>
 
 <section class="wrap blk" aria-labelledby="cath">
   <div class="sh"><div><h2 id="cath">Shop by Category</h2><p>Tap a category to see its products</p></div></div>

@@ -70,6 +70,13 @@ input:focus{border-color:var(--pink);outline:none}
 .photo b{display:block;font-size:17px}.photo span{color:var(--mute);font-weight:600;font-size:14px}
 .thumbs{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.thumbs div{position:relative;width:72px;height:72px;border-radius:14px;overflow:hidden;border:2px solid var(--line)}.thumbs img{width:100%;height:100%;object-fit:cover}.thumbs button{position:absolute;top:2px;right:2px;width:24px;height:24px;border-radius:50%;border:0;background:#4a1238;color:#fff;font-size:14px;line-height:1;cursor:pointer;padding:0}
 .sub[disabled]{opacity:.7;cursor:wait}
+.drawpill{display:inline-block;background:#4a1238;color:#ffd23f;font-weight:700;font-size:18px;padding:6px 16px;border-radius:999px;margin:0 0 10px}
+.drawpill b{color:#fff}
+.giftbox .last{margin-top:12px;background:#fff0f7;border-radius:14px;padding:10px;font-weight:600;color:var(--mute)}
+.giftbox .last b{display:block;font-family:"Fredoka",system-ui,sans-serif;font-weight:500;font-size:22px;color:#c0154f}
+.dob{display:flex;gap:8px;align-items:center}
+.dob select{min-height:52px;border:2px solid var(--line);border-radius:14px;padding:0 10px;background:#fff;font-size:17px;flex:1}
+.dob .mfix{min-height:52px;display:grid;place-items:center;padding:0 14px;border-radius:14px;background:#fff0f7;border:2px solid var(--line);font-weight:700;flex:1.3}
 .consent{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:15px}
 .consent input{width:22px;height:22px;margin-top:2px;accent-color:var(--pink);flex:none}
 .err{color:#c0154f;font-weight:700;font-size:14px;margin-top:4px;min-height:1em}
@@ -113,14 +120,15 @@ footer a{color:var(--sun)}
     <div style="position:relative;z-index:1">
       <span class="kick">🎂 Honey Variety Birthday Month</span>
       <h1>Birthday Month</h1>
-      <p class="big">Every month, 5 lucky birthday kids get a FREE gift 🎁</p>
-      <p class="gu">દર મહિને 5 બર્થડે બાળકોને ફ્રી ગિફ્ટ</p>
+      <p class="drawpill">🎈 Now open: <b class="om">January</b> birthdays</p>
+      <p class="big">5 lucky kids with a birthday in <span class="om">January</span> get a FREE gift 🎁</p>
+      <p class="gu">દર મહિને 5 બર્થડે બાળકોને ફ્રી ગિફ્ટ · છેલ્લી તારીખ <span class="ldg">31 ડિસેમ્બર</span></p>
       <a class="cta" href="#register">Register my child →</a>
     </div>
     <div class="giftbox">
       <div class="n">5</div>
-      <div class="t">FREE gifts every month</div>
-      <div class="s" id="draw">Next draw: January 2027</div>
+      <div class="t">FREE gifts for <span class="omy">January 2027</span> birthdays</div>
+      <div class="last">Last date to register<br><b class="ld">31 December 2026</b></div>
     </div>
   </div>
 
@@ -134,7 +142,7 @@ footer a{color:var(--sun)}
   </section>
 
   <section id="register" aria-labelledby="regh">
-    <div class="sh"><h2 id="regh">Register your child</h2><p class="gu">બાળકની વિગત ભરો અને Submit કરો</p></div>
+    <div class="sh"><h2 id="regh">Register for <span class="om">January</span> birthdays</h2><p class="gu">બાળકની વિગત ભરો અને Submit કરો</p></div>
     <div class="formcard">
       <form id="bf" novalidate>
         <div class="grid">
@@ -148,7 +156,7 @@ footer a{color:var(--sun)}
             <div class="err" id="e-ph"></div>
           </div>
           <div><label class="f" for="nm">Child's name</label><input type="text" id="nm" autocomplete="off" placeholder="e.g. Aarav Patel"><div class="err" id="e-nm"></div></div>
-          <div><label class="f" for="dob">Birth date</label><input type="date" id="dob"><div class="err" id="e-dob"></div></div>
+          <div><label class="f" for="dd">Birth date <small>(only <span class="om">January</span> birthdays)</small></label><div class="dob"><select id="dd" aria-label="Day"><option value="">Day</option></select><span class="mfix om">January</span><select id="yy" aria-label="Year"><option value="">Year</option></select></div><div class="err" id="e-dob"></div></div>
           <div><label class="f" for="city">City / Area <small>(e.g. Atladra, Vadodara)</small></label><input type="text" id="city" autocomplete="address-level2" placeholder="Area, City"><div class="err" id="e-city"></div></div>
           <div><label class="f" for="pn">Parent's name</label><input type="text" id="pn" autocomplete="name" placeholder="Your name"><div class="err" id="e-pn"></div></div>
           <div><label class="f" for="mob">Parent's mobile number <small>(WhatsApp)</small></label><input type="tel" id="mob" inputmode="numeric" autocomplete="tel" maxlength="14" placeholder="10-digit mobile number"><div class="err" id="e-mob"></div></div>
@@ -183,11 +191,12 @@ footer a{color:var(--sun)}
     <div class="rules">
       <h2 id="ruleh" style="font-size:24px">Rules</h2>
       <ul>
-        <li>Open for kids of any age</li>
-        <li>Every month, 5 kids whose birthday falls in that month are picked by lucky draw</li>
-        <li>Winners are announced in the first week of the month here and in our WhatsApp group</li>
+        <li>Every month is a new draw. Right now entries are open only for kids with a birthday in <b class="omy">January 2027</b></li>
+        <li><b>Last date to register: <span class="ld">31 December 2026</span></b>. Entries after this date are not counted</li>
+        <li>The next month's entries open on the 1st. For example, <span class="om2">February</span> birthdays can register from <span class="od2">1 January</span></li>
+        <li>Open for kids of any age · One entry per child for each draw</li>
+        <li>5 lucky kids are picked by lucky draw. Winners are announced in the first week of their birthday month here and in our WhatsApp group</li>
         <li>Collect the gift from Honey Variety, Atladra, within your child's birthday month</li>
-        <li>One entry per child. Register once, and your child is in the draw every year</li>
       </ul>
     </div>
   </section>
@@ -205,7 +214,15 @@ const WINNERS=[];
 const PHONE='917984601665',$=s=>document.querySelector(s);
 const MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const now=new Date();const nx=new Date(now.getFullYear(),now.getMonth()+1,1);
-$('#draw').textContent=`Next draw: ${MN[nx.getMonth()]} ${nx.getFullYear()}`;
+const OM=nx.getMonth(),OY=nx.getFullYear(),LAST=new Date(now.getFullYear(),now.getMonth()+1,0),N2=new Date(OY,OM+1,1);
+const GM=['જાન્યુઆરી','ફેબ્રુઆરી','માર્ચ','એપ્રિલ','મે','જૂન','જુલાઈ','ઑગસ્ટ','સપ્ટેમ્બર','ઑક્ટોબર','નવેમ્બર','ડિસેમ્બર'];
+const fill=(s,v)=>document.querySelectorAll(s).forEach(e=>e.textContent=v);
+fill('.om',MN[OM]);fill('.omy',`${MN[OM]} ${OY}`);fill('.ld',`${LAST.getDate()} ${MN[LAST.getMonth()]} ${LAST.getFullYear()}`);
+fill('.ldg',`${LAST.getDate()} ${GM[LAST.getMonth()]}`);fill('.om2',MN[N2.getMonth()]);fill('.od2',`1 ${MN[OM]}`);
+document.title=`Birthday Month – ${MN[OM]} ${OY} birthdays | Honey Variety, Vadodara`;
+const DIM=OM===1?29:new Date(2001,OM+1,0).getDate();
+$('#dd').insertAdjacentHTML('beforeend',Array.from({length:DIM},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join(''));
+$('#yy').insertAdjacentHTML('beforeend',Array.from({length:70},(_,i)=>OY-1-i).map(y=>`<option value="${y}">${y}</option>`).join(''));
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 function renderWinners(){
@@ -234,25 +251,26 @@ function shrink(file){return new Promise((res,rej)=>{const u=URL.createObjectURL
 function age(d){const b=new Date(d);let a=now.getFullYear()-b.getFullYear();const m=now.getMonth()-b.getMonth();if(m<0||(m===0&&now.getDate()<b.getDate()))a--;return a}
 $('#bf').addEventListener('submit',async e=>{
   e.preventDefault();
-  const v={nm:$('#nm').value.trim(),dob:$('#dob').value,city:$('#city').value.trim(),pn:$('#pn').value.trim(),mob:$('#mob').value.replace(/\D/g,'').slice(-10)};
+  const dd=+$('#dd').value,yy=+$('#yy').value,dobOk=dd&&yy&&new Date(yy,OM,dd).getMonth()===OM;
+  const v={nm:$('#nm').value.trim(),dob:dobOk?`${yy}-${String(OM+1).padStart(2,'0')}-${String(dd).padStart(2,'0')}`:'',city:$('#city').value.trim(),pn:$('#pn').value.trim(),mob:$('#mob').value.replace(/\D/g,'').slice(-10)};
   const er={};
   if(!photos.length)er.ph='Please add at least 1 photo of your child';
   if(v.nm.length<2)er.nm='Please enter the child\'s name';
-  if(!v.dob)er.dob='Please choose the birth date';else if(new Date(v.dob)>now)er.dob='Birth date can\'t be in the future';
+  if(!dd||!yy)er.dob='Please choose the day and year';else if(!dobOk)er.dob=`${yy} has no ${dd} ${MN[OM]}`;
   if(v.city.length<2)er.city='Please enter your city or area';
   if(v.pn.length<2)er.pn='Please enter your name';
   if(!/^[6-9]\d{9}$/.test(v.mob))er.mob='Please enter a valid 10-digit mobile number';
   if(!$('#ok').checked)er.ok='Please tick this box to continue';
   ['ph','nm','dob','city','pn','mob','ok'].forEach(k=>$('#e-'+k).textContent=er[k]||'');
-  const first=Object.keys(er)[0];if(first){(first==='ph'?$('#ph').closest('label'):$('#'+first)).scrollIntoView({behavior:'smooth',block:'center'});return}
+  const first=Object.keys(er)[0];if(first){(first==='ph'?$('#ph').closest('label'):first==='dob'?$('#dd'):$('#'+first)).scrollIntoView({behavior:'smooth',block:'center'});return}
   const btn=$('#subbtn'),lbl=btn.innerHTML;btn.disabled=true;btn.textContent='Uploading photos…';
   try{
     const data=[];for(const f of photos)data.push({data:await shrink(f)});
     btn.textContent='Saving your entry…';
-    const r=await fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({name:v.nm,dob:v.dob,city:v.city,parent:v.pn,phone:v.mob,hp:$('#hp').value,photos:data})});
+    const r=await fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({name:v.nm,dob:v.dob,city:v.city,parent:v.pn,phone:v.mob,draw:`${MN[OM]} ${OY}`,hp:$('#hp').value,photos:data})});
     const j=await r.json();
-    if(!j.ok)throw new Error(j.error||'failed');
-    $('#dname').textContent=v.nm;$('#dmonth').textContent=MN[new Date(v.dob).getMonth()];$('#did').textContent=j.id||'';
+    if(!j.ok){if(j.error==='closed'){$('#e-dob').textContent=`Entries for ${MN[OM]} birthdays are closed. Please refresh the page`;return}throw new Error(j.error||'failed')}
+    $('#dname').textContent=v.nm;$('#dmonth').textContent=`${MN[OM]} ${OY}`;$('#did').textContent=j.id||'';
     $('#bf').hidden=true;$('#done').hidden=false;$('#register').scrollIntoView({behavior:'smooth'});
   }catch(err){
     $('#e-ok').innerHTML='Sorry, the entry could not be saved. Please check your internet and try again, or <a href="https://wa.me/917984601665" style="color:inherit">message us on WhatsApp</a>';
