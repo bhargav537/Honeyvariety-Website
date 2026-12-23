@@ -71,6 +71,11 @@ button,input,select{font:inherit;color:inherit}
 .wpics span{display:block;padding:6px 4px 4px}
 .wpics a:first-child{grid-row:span 2;align-self:center}
 @media(max-width:760px){.wpics{grid-template-columns:1fr 1fr 1fr;max-width:none}.wpics a:first-child{grid-row:auto}}
+.bdband{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:space-between;margin-top:22px;padding:16px 22px;border-radius:22px;background:linear-gradient(90deg,#ff5fa2,#ffb36b,#ffd23f);color:#4a1238;text-decoration:none;box-shadow:0 6px 0 var(--line)}
+.bdband b{font-family:"Fredoka",system-ui,sans-serif;font-weight:500;font-size:clamp(20px,2.6vw,26px);display:block;color:#fff;text-shadow:0 2px 0 rgba(122,31,92,.35)}
+.bdband span{font-weight:700}
+.bdband i{font-style:normal;background:#4a1238;color:#fff;font-weight:700;padding:10px 18px;border-radius:14px;white-space:nowrap}
+.menu a.bdm{color:#d6246e}
 .s1{background:var(--pink)}.s2{background:#ffd23f}.s3{background:#7fd6ff}
 .slide>div:first-child{position:relative;z-index:1;color:#4a1238}
 .kick{display:inline-block;background:#fff;font-weight:600;font-size:14px;padding:6px 14px;border-radius:999px}
@@ -130,7 +135,7 @@ button,input,select{font:inherit;color:inherit}
         <a class="chat" href="https://wa.me/917984601665?text=Hello%20Honey%20Variety%2C%20I%20have%20a%20question" target="_blank" rel="noopener" aria-label="Chat on WhatsApp, 79846 01665"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg><span>79846 01665</span></a>
       </div>
     </div>
-    <nav class="menu" aria-label="Main"><a href="#shop" data-go="Winter Collection">❄️ Winter</a><a href="#newh">New Arrivals</a><a href="#shop" data-go="Kids & Toys">Kids &amp; Toys</a><a href="#shop" data-go="Custom Gifts">Custom Gifts</a><a href="#shop" data-go="Return Gifts">Return Gifts</a><a href="#shop" data-go="Bottles & Tiffins">Bottles &amp; Tumblers</a><a href="#shop" data-go="Home & Kitchen">Home &amp; Kitchen</a><a href="#shop" data-go="All">Shop All</a></nav>
+    <nav class="menu" aria-label="Main"><a href="#shop" data-go="Winter Collection">❄️ Winter</a><a href="/birthday/" class="bdm">🎂 Birthday Month</a><a href="#newh">New Arrivals</a><a href="#shop" data-go="Kids & Toys">Kids &amp; Toys</a><a href="#shop" data-go="Custom Gifts">Custom Gifts</a><a href="#shop" data-go="Return Gifts">Return Gifts</a><a href="#shop" data-go="Bottles & Tiffins">Bottles &amp; Tumblers</a><a href="#shop" data-go="Home & Kitchen">Home &amp; Kitchen</a><a href="#shop" data-go="All">Shop All</a></nav>
   </div>
 </div>
 <header class="wrap slider" aria-roledescription="carousel" aria-label="Highlights">
@@ -155,6 +160,7 @@ button,input,select{font:inherit;color:inherit}
   <button class="sarr l" type="button" id="sprev" aria-label="Previous slide">‹</button><button class="sarr r" type="button" id="snext" aria-label="Next slide">›</button>
   <div class="dots" id="dots"></div>
 </header>
+<div class="wrap"><a class="bdband" href="/birthday/"><div><b>🎂 Birthday Month</b><span>Every month 5 lucky birthday kids get a FREE gift · દર મહિને 5 બાળકોને ફ્રી ગિફ્ટ</span></div><i>Register now →</i></a></div>
 
 <section class="wrap blk" aria-labelledby="cath">
   <div class="sh"><div><h2 id="cath">Shop by Category</h2><p>Tap a category to see its products</p></div></div>
@@ -325,7 +331,7 @@ footer .cp{margin-top:26px;padding-top:16px;border-top:1px solid #7a2f63;font-si
     <div class="ft">
       <div><h3>Honey Variety</h3><p>Gifts, toys and handy everyday products, plus personalised gifts made with your photos and names.</p></div>
       <div><h3>How to order</h3><p>Tap “Order on WhatsApp” under any product, or message us on <a href="https://wa.me/917984601665">79846 01665</a>. We confirm stock, price and delivery in the chat.</p></div>
-      <div id="visit"><h3>Visit us</h3><p>106, Aarna One, Beside Akshar Paradise, Tree House High School Lane, Padra Road, Atladra, Vadodara, Gujarat 390012</p></div>
+      <div><h3>Birthday Month 🎂</h3><p>Every month 5 lucky birthday kids get a FREE gift. <a href="/birthday/">Register your child</a></p></div><div id="visit"><h3>Visit us</h3><p>106, Aarna One, Beside Akshar Paradise, Tree House High School Lane, Padra Road, Atladra, Vadodara, Gujarat 390012</p></div>
     </div>
     <p class="cp">© 2026 Honey Variety. All rights reserved.</p>
   </div>
