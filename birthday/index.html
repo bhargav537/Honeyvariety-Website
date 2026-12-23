@@ -2,6 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W6VBCCXL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Birthday Month – 5 Free Gifts Every Month | Honey Variety, Vadodara</title>
 <meta name="description" content="Honey Variety Birthday Month: register your child's birthday and every month 5 lucky birthday kids get a FREE gift from Honey Variety, Atladra, Vadodara.">
@@ -271,6 +278,7 @@ $('#bf').addEventListener('submit',async e=>{
     const j=await r.json();
     if(!j.ok){if(j.error==='closed'){$('#e-dob').textContent=`Entries for ${MN[OM]} birthdays are closed. Please refresh the page`;return}throw new Error(j.error||'failed')}
     $('#dname').textContent=v.nm;$('#dmonth').textContent=`${MN[OM]} ${OY}`;$('#did').textContent=j.id||'';
+    window.gtag&&gtag('event','birthday_entry',{draw:`${MN[OM]} ${OY}`,photos:photos.length});
     $('#bf').hidden=true;$('#done').hidden=false;$('#register').scrollIntoView({behavior:'smooth'});
   }catch(err){
     $('#e-ok').innerHTML='Sorry, the entry could not be saved. Please check your internet and try again, or <a href="https://wa.me/917984601665" style="color:inherit">message us on WhatsApp</a>';
@@ -278,5 +286,6 @@ $('#bf').addEventListener('submit',async e=>{
 });
 $('#another').addEventListener('click',()=>{$('#bf').reset();photos=[];drawThumbs();$('#done').hidden=true;$('#bf').hidden=false});
 </script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me"]');if(!a||!window.gtag)return;var c=a.closest('[data-id],.card,.lbx,.pd');var n=(document.querySelector('#lbt')&&!document.querySelector('#lb').hidden&&document.querySelector('#lbt').textContent)||(c&&c.querySelector('h3,h1,b')&&c.querySelector('h3,h1,b').textContent)||'';gtag('event','whatsapp_click',{product_name:n.slice(0,90),page_path:location.pathname})},true)</script>
 </body>
 </html>
